@@ -20,29 +20,23 @@ export default function RecommendationsPage() {
       name: "Surfshark",
       href: AFFILIATE_LINKS.surfshark.url,
       product: "surfshark",
-      fit: "複数の端末で使う条件を重視する場合",
-      check: "同時接続の条件、契約期間、更新時の料金",
     },
     {
       name: "NordVPN",
       href: AFFILIATE_LINKS.nordvpn.url,
       product: "nordvpn",
-      fit: "機能と使いやすさを一通り比較したい場合",
-      check: "必要な機能、対応端末、契約更新の条件",
     },
     {
       name: "ExpressVPN",
       href: AFFILIATE_LINKS.expressvpn.url,
       product: "expressvpn",
-      fit: "設定の分かりやすさを優先して比較したい場合",
-      check: "対応端末、利用地域、返金・更新の条件",
     },
   ];
 
   return (
     <EvergreenPageShell
       h1="症状から選ぶ推奨ツール・サービス"
-      updatedAt="2026-08-31"
+      updatedAt="2026-11-11"
       lead={[
         "最初に自分の症状を選んでください。サービス自体が障害中の場合、サーバー契約やVPNを追加しても復旧しません。",
         "このページには広告・アフィリエイトリンクが含まれます。必要な場面と役立たない場面を分けて案内します。",
@@ -87,6 +81,7 @@ export default function RecommendationsPage() {
                   <p className="text-base font-bold text-slate-950">ConoHa WING</p>
                   <p className="mt-1 text-xs leading-6 text-slate-600">契約期間、更新料金、無料ドメインの条件を公式画面で比較してください。</p>
                 </div>
+                <p className="text-sm text-slate-600">広告・アフィリエイトリンクです。申込により当サイトが紹介料を受け取る場合があります。</p>
                 <AffiliateLink
                   href={conoha.url}
                   product="conoha_wing"
@@ -96,7 +91,6 @@ export default function RecommendationsPage() {
                   料金・条件を確認する
                 </AffiliateLink>
               </div>
-              <p className="mt-3 text-[11px] text-slate-500">PR</p>
               <img src={conoha.impressionUrl} width="1" height="1" className="hidden" alt="" />
             </div>,
           ],
@@ -117,14 +111,16 @@ export default function RecommendationsPage() {
                 回線を変えても複数端末で同じなら、VPN購入よりサービス側の障害・アカウント・端末の確認を優先してください。
               </p>
             </div>,
+            <div key="vpn-decision" className="rounded-2xl border border-slate-200 bg-white p-5">
+              <p className="text-sm font-bold text-slate-950">有料VPNを比較する前の判断</p>
+              <p className="mt-2 text-sm leading-6 text-slate-700">別回線なら開ける場合も、まず現在のWi-Fiの制限やDNS設定を確認します。サービス全体が停止中、またはログインだけ失敗する場合は購入しても解決しません。</p>
+              <p className="mt-2 text-sm leading-6 text-slate-700">必要性が残る場合だけ、各社の対応端末、同時接続、契約総額、更新料金、解約・返金条件を公式画面で比較してください。条件が合わなければ契約しない選択で問題ありません。</p>
+            </div>,
+            <p key="vpn-disclosure" className="text-sm text-slate-600">以下は広告・アフィリエイトリンクです。申込により当サイトが紹介料を受け取る場合があります。</p>,
             <div key="vpn-options" className="grid gap-3 sm:grid-cols-3">
-              {vpnOptions.map(({ name, href, product, fit, check }) => (
+              {vpnOptions.map(({ name, href, product }) => (
                 <div key={name} className="rounded-2xl border border-slate-200 bg-white p-4">
                   <p className="text-sm font-bold text-slate-950">{name}</p>
-                  <p className="mt-2 text-xs font-semibold leading-5 text-slate-700">向く比較条件</p>
-                  <p className="mt-1 text-xs leading-5 text-slate-600">{fit}</p>
-                  <p className="mt-3 text-xs font-semibold leading-5 text-slate-700">申込前に見る点</p>
-                  <p className="mt-1 text-xs leading-5 text-slate-600">{check}</p>
                   <AffiliateLink
                     href={href}
                     product={product}
@@ -133,13 +129,9 @@ export default function RecommendationsPage() {
                   >
                     公式サイトで条件を確認する
                   </AffiliateLink>
-                  <p className="mt-2 text-[10px] text-slate-500">PR</p>
                 </div>
               ))}
             </div>,
-            <p key="vpn-comparison-policy" className="text-xs leading-6 text-slate-600">
-              特定の1社を万能な解決策として推奨していません。公式画面で総額と更新条件を確認し、必要な条件に合わなければ契約しない判断を優先してください。
-            </p>,
           ],
         },
         {
