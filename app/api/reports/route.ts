@@ -1,5 +1,6 @@
 import { createHmac } from "node:crypto";
 import { NextResponse } from "next/server";
+import { getReportClusters, type HistoricalReport } from "@/lib/reportHistory";
 import {
   getProblemLabel,
   getReportingServiceLabel,
@@ -18,6 +19,8 @@ const REPORT_WINDOW_MS = 30 * 60 * 1000;
 const BASELINE_WINDOW_MS = 24 * 60 * 60 * 1000;
 const DUPLICATE_WINDOW_MS = 10 * 60 * 1000;
 const MAX_BODY_BYTES = 2_048;
+const HISTORY_DAYS = 30;
+const HISTORY_ROW_LIMIT = 5_000;
 
 type ReportRow = {
   problem_type: ProblemType;
@@ -313,8 +316,52 @@ async function getHotReports() {
   };
 }
 
+async function getReportHistory(serviceId: ReportingServiceId) {
+  const { url, secretKey } = getConfig();
+  const since = new Date(Date.now() - HISTORY_DAYS * 24 * 60 * 60 * 1000).toISOString();
+  const query = new URLSearchParams({
+    select: "created_at,client_hash",
+    service_id: `eq.${serviceId}`,
+    country_code: "eq.JP",
+    moderation_status: "eq.visible",
+    created_at: `gte.${since}`,
+    order: "created_at.desc",
+    limit: String(HISTORY_ROW_LIMIT + 1),
+  });
+  const response = await fetch(`${url}/rest/v1/outage_reports?${query}`, {
+    headers: databaseHeaders(secretKey, "count=exact"),
+    cache: "no-store",
+  });
+  if (!response.ok) throw new Error(`History query failed: ${response.status}`);
+
+  const rows = (await response.json()) as HistoricalReport[];
+  const total = Number(response.headers.get("content-range")?.split("/")[1]);
+  const truncated = rows.length > HISTORY_ROW_LIMIT || (Number.isFinite(total) && total > rows.length);
+  return {
+    periodDays: HISTORY_DAYS,
+    minimumReportersPer30Minutes: 6,
+    clusters: getReportClusters(rows.slice(0, HISTORY_ROW_LIMIT)).slice(0, 10),
+    truncated,
+    updatedAt: new Date().toISOString(),
+  };
+}
+
 export async function GET(request: Request) {
   const searchParams = new URL(request.url).searchParams;
+  if (searchParams.get("view") === "history") {
+    const serviceId = searchParams.get("serviceId") ?? "";
+    if (!isReportingServiceId(serviceId)) {
+      return NextResponse.json({ error: "対象サービスが正しくありません。" }, { status: 400 });
+    }
+    try {
+      return NextResponse.json(await getReportHistory(serviceId), {
+        headers: { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=3600" },
+      });
+    } catch (error) {
+      logReportingFailure(`history-read:${serviceId}`, error);
+      return NextResponse.json({ error: "報告履歴を取得できませんでした。" }, { status: 503 });
+    }
+  }
   if (searchParams.get("view") === "hot") {
     try {
       return NextResponse.json(await getHotReports(), {

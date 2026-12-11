@@ -29,6 +29,19 @@ export type ReportSummary = {
   updatedAt: string;
 };
 
+type ReportHistory = {
+  periodDays: number;
+  minimumReportersPer30Minutes: number;
+  clusters: Array<{
+    startAt: string;
+    endAt: string;
+    reports: number;
+    reporters: number;
+    peakReportersPer30Minutes: number;
+  }>;
+  truncated: boolean;
+};
+
 const CLIENT_ID_KEY = "saitodaun_report_client_id";
 
 function getClientId() {
@@ -42,6 +55,17 @@ function getClientId() {
 function formatJstTime(value: string) {
   return new Intl.DateTimeFormat("ja-JP", {
     timeZone: "Asia/Tokyo",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(new Date(value));
+}
+
+function formatJstDateTime(value: string) {
+  return new Intl.DateTimeFormat("ja-JP", {
+    timeZone: "Asia/Tokyo",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
     hour: "2-digit",
     minute: "2-digit",
   }).format(new Date(value));
@@ -125,6 +149,10 @@ export default function OutageReportPanel({
   const [loading, setLoading] = useState(enabled);
   const [submitting, setSubmitting] = useState<ProblemType | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+  const [showHistory, setShowHistory] = useState(false);
+  const [history, setHistory] = useState<ReportHistory | null>(null);
+  const [historyLoading, setHistoryLoading] = useState(false);
+  const [historyError, setHistoryError] = useState(false);
 
   const loadSummary = useCallback(async () => {
     if (!enabled) return;
@@ -157,6 +185,22 @@ export default function OutageReportPanel({
   }, [loadSummary]);
 
   if (!enabled) return null;
+
+  const toggleHistory = async () => {
+    setShowHistory((value) => !value);
+    if (history || historyLoading) return;
+    setHistoryLoading(true);
+    setHistoryError(false);
+    try {
+      const response = await fetch(`/api/reports?view=history&serviceId=${encodeURIComponent(serviceId)}`);
+      if (!response.ok) throw new Error("Unable to load report history");
+      setHistory((await response.json()) as ReportHistory);
+    } catch {
+      setHistoryError(true);
+    } finally {
+      setHistoryLoading(false);
+    }
+  };
 
   const submitReport = async (problemType: ProblemType) => {
     setSubmitting(problemType);
@@ -247,6 +291,33 @@ export default function OutageReportPanel({
       ) : null}
 
       {!loading && summary ? <ReportTimeline summary={summary} /> : null}
+
+      {!loading && summary ? (
+        <div className="mt-4 border-t border-slate-200 pt-4">
+          <button type="button" onClick={toggleHistory} aria-expanded={showHistory} className="inline-flex min-h-11 items-center text-xs font-semibold text-sky-700 underline underline-offset-2">
+            過去30日の報告が集中した時間帯を{showHistory ? "閉じる" : "見る"} →
+          </button>
+          {showHistory ? (
+            <div className="mt-2 text-xs leading-6 text-slate-600">
+              <p>日本の異なる報告者が30分間に6人以上いた時間帯です。利用者報告であり、サービス側の障害が確認された記録ではありません。</p>
+              {historyLoading ? <p className="mt-2">履歴を読み込んでいます...</p> : null}
+              {historyError ? <p className="mt-2 text-amber-800">履歴を取得できませんでした。後で再度開いてください。</p> : null}
+              {history && history.clusters.length === 0 ? <p className="mt-2">{history.truncated ? "取得できた範囲に該当する報告の集中はありません。" : "過去30日に該当する報告の集中はありません。"}</p> : null}
+              {history && history.clusters.length > 0 ? (
+                <ol className="mt-3 space-y-2">
+                  {history.clusters.map((cluster) => (
+                    <li key={cluster.startAt} className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+                      <p className="font-semibold text-slate-800">{formatJstDateTime(cluster.startAt)}〜{formatJstDateTime(cluster.endAt)} JST</p>
+                      <p>報告{cluster.reports}件・異なる報告者{cluster.reporters}人（最多30分：{cluster.peakReportersPer30Minutes}人）</p>
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
+              {history?.truncated ? <p className="mt-2 text-amber-800">報告数が表示上限を超えたため、古い時間帯は含まれない場合があります。</p> : null}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
 
       {showOptions ? (
         <div className="mt-4 border-t border-slate-200 pt-4">
