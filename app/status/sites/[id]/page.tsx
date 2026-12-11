@@ -266,7 +266,12 @@ const statusOverrides: Record<string, { title: string; description: string }> = 
   "line-works": {
     title: "LINE WORKS障害・不具合｜繋がらない・遅い時の現在状況",
     description:
-      "LINE WORKSで現在広い障害や不具合が起きているか確認できます。メッセージ、ファイル共有、管理機能だけ不安定な場合は影響範囲も確認できます。",
+      "LINE WORKSが今日繋がらない時、日本の利用者報告と公式案内を確認。履歴は読めるが送信・ファイル共有だけ失敗する場合は、別端末と会社の認証状態を比べます。",
+  },
+  "genshin-impact": {
+    title: "原神で通信エラー？ログインできない時の障害・メンテナンス確認",
+    description:
+      "原神で通信エラーが出る時、公式サイトへの接続と運営のお知らせを確認。公式サイトが開いてもゲームサーバーの状態は分からないため、ログインだけ失敗する場合は回線も比べます。",
   },
   cybozu: {
     title: "Cybozu障害・不具合｜各サービスの現在状況を確認",
@@ -1113,10 +1118,10 @@ const statusHero: Record<string, StatusHero> = {
     notWorkingLabel: "",
   },
   "line-works": {
-    heading: "LINE WORKS障害・不具合",
-    lead: "LINE WORKSで現在広い障害や不具合が起きているか、接続状況を確認します。",
+    heading: "LINE WORKSの障害は今日？送信・ログインの状況",
+    lead: "日本の利用者報告と公式案内を確認します。サイトが開いても、メッセージ送信・ファイル共有・管理画面の動作までは判定できません。",
     reinforcement:
-      "メッセージは使えるが、ファイル共有・通知・管理機能だけ不安定な場合もあります。",
+      "履歴は読めるが送信だけ失敗するなら、別端末でも同じかを確認。ログインだけ失敗するなら会社側の認証状態も確認します。",
     secondaryReinforcement:
       "広い障害でなければ、アプリ・会社側の認証・端末・ネットワーク環境を確認します。",
     symptomChips: [
@@ -1132,6 +1137,15 @@ const statusHero: Record<string, StatusHero> = {
       { label: "Slack", href: "/status/sites/slack" },
       { label: "Microsoft Teams", href: "/status/sites/teams" },
     ],
+    notWorkingHref: "",
+    notWorkingLabel: "",
+  },
+  "genshin-impact": {
+    heading: "原神で通信エラー？ログインできない時の状況",
+    lead: "原神の公式サイトへの外部接続を確認します。サイトが開いても、ゲームサーバーやログインの稼働状況は判定できません。",
+    reinforcement:
+      "ゲームに入れない時は運営のお知らせでメンテナンスを確認し、別回線でも同じエラーかを比べてください。",
+    symptomChips: ["通信エラー", "ログインできない", "メンテナンス", "ゲームに入れない"],
     notWorkingHref: "",
     notWorkingLabel: "",
   },
