@@ -212,9 +212,9 @@ export default function StatusClient({
   const isSpecializedStatus = isTeamsStatus || isLineStatus || isNetflixStatus || isGoogleStatus || isUNextStatus || isTwitterStatus || isJalanStatus || isRakutenPayStatus || isLineWorksStatus || isRobloxStatus || isSteamStatus || isAbemaStatus || isInstagramStatus || isYahooStatus || isPrimeVideoStatus || isDiscordStatus || isNotionStatus;
   const isLeanRouter = isTwitterStatus || isLineStatus || isNotionStatus || isYahooStatus;
   const serviceLabel = isTwitterStatus ? "X（旧Twitter）" : site.name;
+  const reportingEnabled = isReportingServiceId(site.id);
   const assessment = getStatusVerdict(result, loading, communitySummary);
   const officialVerdictUrl = site.officialStatusUrl || site.supportUrl || site.xUrl;
-  const reportingEnabled = isReportingServiceId(site.id);
   const fallbackRelatedServices = editorial?.relatedServices?.length
     ? []
     : getStatusRelatedServices(site.id);
@@ -1064,7 +1064,11 @@ export default function StatusClient({
               <p className="mt-2 text-xl font-bold leading-snug tracking-normal text-slate-950 sm:text-2xl">
                 {assessment.main}
               </p>
-              <p className="mt-2 text-xs leading-relaxed text-slate-600">{assessment.detail}</p>
+              <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                {assessment.level === "checking" && !reportingEnabled
+                  ? "公式サイトへの接続を確認しています。このサービスは日本の利用者報告の受付対象外です。"
+                  : assessment.detail}
+              </p>
               {teamsSituation ? (
                 <section className="mt-4 rounded-xl border border-black/10 bg-white/75 p-3" aria-labelledby="teams-current-status">
                   <h2 id="teams-current-status" className="text-xs font-bold text-slate-900">Teamsの現在状況</h2>
