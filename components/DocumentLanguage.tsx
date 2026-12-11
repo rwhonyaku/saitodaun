@@ -7,7 +7,7 @@ export default function DocumentLanguage() {
   const pathname = usePathname();
 
   useEffect(() => {
-    document.documentElement.lang = pathname === "/en" ? "en" : "ja";
+    document.documentElement.lang = pathname === "/en" || pathname.startsWith("/en/") ? "en" : "ja";
   }, [pathname]);
 
   return null;

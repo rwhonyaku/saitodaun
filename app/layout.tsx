@@ -36,7 +36,7 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `document.documentElement.lang=location.pathname==='/en'?'en':'ja';`,
+            __html: `document.documentElement.lang=location.pathname==='/en'||location.pathname.startsWith('/en/')?'en':'ja';`,
           }}
         />
         <script

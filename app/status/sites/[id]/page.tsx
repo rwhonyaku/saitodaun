@@ -279,7 +279,7 @@ const statusOverrides: Record<string, { title: string; description: string }> = 
       "kintoneで現在広い障害や不具合が起きているか確認できます。アプリ表示、レコード更新、APIだけ失敗する場合は、一部機能の問題かも確認できます。",
   },
   ekinet: {
-    title: "えきねっと障害・不具合｜今繋がらない・サーバーダウン時の状況",
+    title: "えきねっとは今繋がらない？システム障害・予約エラーの状況",
     description:
       "えきねっとが今繋がらない、開かない時に、通信障害やサーバーダウンが起きているか確認できます。ログイン、列車検索、指定席予約だけ失敗する場合も確認できます。",
   },
@@ -1182,7 +1182,7 @@ const statusHero: Record<string, StatusHero> = {
   },
   ekinet: {
     heading: "えきねっとは今繋がらない？障害・不具合状況",
-    lead: "えきねっとで現在、通信障害やサーバーダウンなど広い不具合が起きているかを確認します。",
+    lead: "えきねっとが今繋がらない時、サイト全体の接続障害か、ログイン・列車検索・予約だけの問題かを切り分けます。",
     reinforcement:
       "トップページは開くが、ログイン、列車検索、指定席予約、決済だけ失敗する場合は、一部機能の問題の可能性があります。",
     secondaryReinforcement:
@@ -1580,7 +1580,15 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
   return {
     title: effectiveTitle,
     description: effectiveDescription,
-    alternates: { canonical: `${base}/status/sites/${site.id}` },
+    alternates: {
+      canonical: `${base}/status/sites/${site.id}`,
+      ...(site.id === "jalan" || site.id === "ekinet" ? {
+        languages: {
+          "ja-JP": `/status/sites/${site.id}`,
+          "en-US": `/en/status/sites/${site.id}`,
+        },
+      } : {}),
+    },
     openGraph: {
       title: effectiveTitle,
       description: effectiveDescription,

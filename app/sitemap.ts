@@ -87,6 +87,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${base}/`, changeFrequency: "weekly", priority: 1 },
     { url: `${base}/en`, changeFrequency: "daily", priority: 0.9 },
+    { url: `${base}/en/status/sites/jalan`, changeFrequency: "weekly", priority: 0.65 },
+    { url: `${base}/en/status/sites/ekinet`, changeFrequency: "weekly", priority: 0.65 },
     { url: `${base}/status`, changeFrequency: "daily", priority: 0.9 },
     { url: `${base}/status/index`, changeFrequency: "daily", priority: 0.7 },
     { url: `${base}/errors`, changeFrequency: "monthly", priority: 0.75 },

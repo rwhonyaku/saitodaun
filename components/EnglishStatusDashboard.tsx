@@ -187,8 +187,8 @@ export default function EnglishStatusDashboard() {
       <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_80%_10%,rgba(14,165,233,0.28),transparent_32%),radial-gradient(circle_at_10%_90%,rgba(37,99,235,0.2),transparent_30%)]" />
       <div className="relative mx-auto max-w-5xl">
         <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-sky-400/10 px-3 py-1 text-xs font-semibold text-sky-200"><span className="h-2 w-2 rounded-full bg-sky-400" /> Free external website check</div>
-        <h1 className="mt-4 max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl">Is a website down right now?</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">Enter any public website or domain to see whether it responds to our server right now. For major services, you can also compare Japan user reports with official and independent status sources.</p>
+        <h1 className="mt-4 max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl">Is a Japanese website or service down?</h1>
+        <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">Check a Japanese website from our server, then compare Japan user reports where available with official notices. A reachable homepage does not prove login or booking works.</p>
         <ul className="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-slate-200" aria-label="Evidence available on this page">
           <li className="rounded-full border border-white/10 bg-white/[0.06] px-3 py-1.5">External URL response</li>
           <li className="rounded-full border border-white/10 bg-white/[0.06] px-3 py-1.5">Japan report trends</li>

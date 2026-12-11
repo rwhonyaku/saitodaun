@@ -4,9 +4,9 @@ import EnglishStatusDashboard from "@/components/EnglishStatusDashboard";
 import { SITE } from "@/lib/siteMeta";
 
 export const metadata: Metadata = {
-  title: { absolute: "Is a Website Down? Live Service Outage Checker | SiteDown" },
+  title: { absolute: "Is a Japanese Website or Service Down? | SiteDown" },
   applicationName: "SiteDown",
-  description: "Check whether a website responds right now, then review user reports, official status pages, and independent outage sources for major services.",
+  description: "Check Japanese websites and services in English. Test a URL, compare Japan user reports where available, and find official service notices.",
   alternates: {
     canonical: "/en",
     languages: {
@@ -17,8 +17,8 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   openGraph: {
-    title: "Is a Website Down? Live Service Outage Checker | SiteDown",
-    description: "Check whether a website responds right now, then compare user reports with official and independent outage sources.",
+    title: "Is a Japanese Website or Service Down? | SiteDown",
+    description: "Check Japanese websites in English, compare Japan user reports where available, and find official notices.",
     url: "/en",
     siteName: "SiteDown",
     locale: "en_US",
@@ -26,8 +26,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Is a Website Down? Live Service Outage Checker | SiteDown",
-    description: "Check whether a website responds right now, then compare user reports with official and independent outage sources.",
+    title: "Is a Japanese Website or Service Down? | SiteDown",
+    description: "Check Japanese websites in English, compare Japan user reports where available, and find official notices.",
   },
 };
 
@@ -53,10 +53,10 @@ export default function EnglishPage() {
       {
         "@type": "WebPage",
         "@id": `${SITE.origin}/en#webpage`,
-        name: "Is a Website Down? Live Service Outage Checker",
+        name: "Is a Japanese Website or Service Down?",
         url: `${SITE.origin}/en`,
         inLanguage: "en-US",
-        description: "Check whether a website responds, then compare user reports with official and independent outage sources.",
+        description: "Check Japanese websites in English, compare Japan user reports where available, and find official notices.",
       },
       {
         "@type": "FAQPage",
@@ -112,6 +112,10 @@ export default function EnglishPage() {
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-sky-700">Japan-specific context</p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-950">Checking a Japanese service from abroad or while in Japan?</h2>
             <p className="mt-4 text-sm leading-7 text-slate-600">Japanese services can fail only at login, checkout, verification, or inside their mobile apps even when the public website is reachable. Some access problems also depend on region, local mobile carriers, DNS, or account requirements. Use the report trend as one signal and check the service&apos;s official support channel before taking action involving an account or payment.</p>
+            <div className="mt-5 flex flex-wrap gap-3 text-sm font-semibold">
+              <Link href="/en/status/sites/jalan" className="rounded-xl border border-slate-200 px-4 py-3 text-sky-700 underline underline-offset-2">Jalan booking problems →</Link>
+              <Link href="/en/status/sites/ekinet" className="rounded-xl border border-slate-200 px-4 py-3 text-sky-700 underline underline-offset-2">Ekinet train booking problems →</Link>
+            </div>
           </div>
         </div>
       </section>
