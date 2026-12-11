@@ -309,9 +309,9 @@ const statusOverrides: Record<string, { title: string; description: string }> = 
       "Trelloで現在広い障害や不具合が起きているか確認できます。ボードは開くがカード編集や同期だけ失敗する場合は、一部機能の問題かも確認できます。",
   },
   "prime-video": {
-    title: "Amazonプライムビデオ不具合・障害｜今日の状況を確認",
+    title: "Amazonプライムビデオが今日見れない？障害・再生不具合",
     description:
-      "Amazonプライムビデオ（アマプラ）で今日不具合や障害が起きているか確認できます。見れない、再生できない、通信エラー、テレビアプリだけ止まる場合も確認できます。",
+      "Amazonプライムビデオ（アマプラ）が今日見れない時、日本の利用者報告とストアへの接続結果を確認。再生だけ失敗する、テレビだけ見れない場合は症状別に切り分けます。",
   },
   line: {
     title: "LINE（ライン）不具合・障害｜今日のリアルタイム状況",
@@ -334,9 +334,9 @@ const statusOverrides: Record<string, { title: string; description: string }> = 
       "ABEMAが今繋がらない、見れない、再生できない時に、広い障害か一部機能だけの不具合かを確認できます。生放送やコメントだけ不安定な場合も確認できます。",
   },
   zozotown: {
-    title: "ZOZOTOWNシステム障害・不具合｜今日の状況を確認",
+    title: "ZOZOTOWNシステム障害は今日？繋がらない・注文できない時",
     description:
-      "ZOZOTOWNで今日システム障害や不具合が起きているか確認できます。商品は見られるが購入手続きや最終確認に進まない、注文できない場合にも対応します。",
+      "ZOZOTOWNが今日繋がらない時、サイトへの接続結果を確認。商品ページは開くがカート・注文確定だけ失敗する場合は、注文履歴を確認してから再試行してください。",
   },
   roblox: {
     title: "ロブロックス（Roblox）障害・不具合｜今日のサーバー状況",
@@ -1283,10 +1283,10 @@ const statusHero: Record<string, StatusHero> = {
     notWorkingLabel: "",
   },
   "prime-video": {
-    heading: "Amazonプライムビデオの今日の不具合・障害状況",
-    lead: "Prime Video（アマプラ・Amazonプライムビデオ）で今日不具合や障害が発生しているか確認できます。",
+    heading: "Amazonプライムビデオが今日見れない？障害・再生不具合",
+    lead: "日本の利用者報告とストアへの外部接続を確認します。ストアが開いても動画再生やテレビアプリの正常動作までは分かりません。",
     reinforcement:
-      "作品一覧は開くが再生だけ失敗する、テレビアプリだけ止まる、ログイン後の視聴開始でエラーになる場合もあります。",
+      "別作品・別端末・別回線でも再生できなければ広い不具合を疑い、テレビだけ止まるなら端末やアプリを先に確認します。",
     secondaryReinforcement:
       "広い障害でなければ、端末・アプリ・回線・地域差の原因を確認します。",
     symptomChips: [
@@ -1379,10 +1379,10 @@ const statusHero: Record<string, StatusHero> = {
     notWorkingLabel: "",
   },
   zozotown: {
-    heading: "ZOZOTOWNの今日のシステム障害・不具合",
-    lead: "ZOZOTOWNで今日システム障害や不具合が起きているかを確認します。",
+    heading: "ZOZOTOWNは今日繋がらない？システム障害・注文エラー",
+    lead: "サイトへの外部接続を確認します。商品ページが開いても、カート・注文確定・決済が動くとは限りません。",
     reinforcement:
-      "商品ページは見られるが、購入手続きや最終確認に進まない、注文確定だけ失敗する場合もあります。",
+      "注文確定画面で止まった時は、再操作の前に注文履歴と確認メールを見て、二重注文を避けてください。",
     secondaryReinforcement:
       "広い障害でなければ、アプリ・ブラウザ・ログイン状態・支払い方法側を確認します。",
     symptomChips: [
