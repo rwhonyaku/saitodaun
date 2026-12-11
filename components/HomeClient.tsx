@@ -342,6 +342,14 @@ export default function HomeClient() {
               </div>
             )}
           </div>
+          <div className="mt-5 flex flex-col items-center gap-2 rounded-xl border border-sky-400/20 bg-sky-400/10 p-4 text-center sm:flex-row sm:justify-between sm:text-left">
+            <p className="text-sm text-slate-200">
+              アプリのログイン・決済・再生ができない？ URLの応答だけでは一部機能の障害は分かりません。
+            </p>
+            <Link href="/status" prefetch={false} className="inline-flex min-h-11 shrink-0 items-center rounded-lg bg-white px-4 py-2 text-sm font-bold text-slate-950 hover:bg-sky-100">
+              サービス・アプリの障害を確認 →
+            </Link>
+          </div>
         </section>
 
         <section className="relative mt-8 rounded-2xl border border-white/10 bg-white/[0.06] p-5 text-sm text-slate-200 backdrop-blur-sm">

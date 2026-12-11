@@ -1697,6 +1697,19 @@ export default async function Page(props: PageProps) {
         />
       </section>
 
+      {site.id === "nintendo" && site.officialStatusUrl ? (
+        <section className="mb-8 rounded-2xl border border-sky-200 bg-white p-5 text-sm text-slate-700" aria-labelledby="nintendo-maintenance-title">
+          <h2 id="nintendo-maintenance-title" className="font-bold text-slate-900">予定されたメンテナンスを確認</h2>
+          <p className="mt-2 leading-6">
+            オンラインプレイなど特定の機能だけ使えない場合は、障害だけでなく予定されたメンテナンスも確認してください。任天堂の公式ページでは、現在の障害・実施中のメンテナンス・今後の予定を分けて掲載しています。
+          </p>
+          <a href={site.officialStatusUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center font-semibold text-sky-700 underline underline-offset-2">
+            任天堂のネットワークメンテナンス情報・稼働状況 ↗
+          </a>
+          <p className="mt-2 text-xs leading-5 text-slate-500">このページの接続結果だけでは、ゲーム内の個別機能や予定の実施状況は判定できません。Pokémon HOMEの告知は別の公式窓口で確認してください。</p>
+        </section>
+      ) : null}
+
       {showStatusAd ? <IMobileAd slot="status_mid" /> : null}
       </div>
     </main>
