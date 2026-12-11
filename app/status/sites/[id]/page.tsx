@@ -293,6 +293,11 @@ const statusOverrides: Record<string, { title: string; description: string }> = 
     description:
       "radikoで今日障害や不具合が起きているか確認できます。繋がらない、開かない、再生できない時に、広い通信障害か地域・端末側の問題かを確認します。",
   },
+  jcb: {
+    title: "JCB障害・不具合｜決済・本人認証ができない時の状況",
+    description:
+      "JCBのサイト接続、MyJCB、オンライン決済、J/Secureの本人認証を切り分けます。サイトが開いていても決済や認証だけ失敗する場合があります。",
+  },
   "hello-work": {
     title: "ハローワークシステム障害｜インターネットサービスの現在状況",
     description:
@@ -1216,13 +1221,24 @@ const statusHero: Record<string, StatusHero> = {
     notWorkingHref: "",
     notWorkingLabel: "",
   },
+  jcb: {
+    heading: "JCBの障害・決済できない時の状況",
+    lead: "JCBのサイト接続と利用者報告を確認します。サイトが開いても、カード決済やJ/Secureの本人認証が正常とは限りません。",
+    reinforcement:
+      "特定の店舗だけで失敗するなら、店舗側の決済画面やカードの利用条件も確認してください。",
+    secondaryReinforcement:
+      "決済が止まった時は再試行の前に利用履歴を確認。本人認証だけ失敗する場合はJ/Secureの設定と認証方法を確認してください。",
+    symptomChips: ["決済できない", "本人認証できない", "J/Secure", "MyJCB", "ログインできない"],
+    notWorkingHref: "",
+    notWorkingLabel: "",
+  },
   "hello-work": {
     heading: "ハローワークのシステム障害・不具合状況",
     lead: "ハローワークインターネットサービスで現在システム障害が起きているかを確認します。",
     reinforcement:
       "サイト全体ではなく、求人検索、マイページへのログイン、応募機能だけ利用できない場合もあります。",
     secondaryReinforcement:
-      "広い障害でなければ、利用時間・メンテナンス情報・ブラウザ・回線・ログイン状態を確認します。",
+      "一部機能だけ使えない時は公式のお知らせでメンテナンスや制限を確認。マイページだけ失敗する場合はログイン状態を確認してください。",
     symptomChips: ["システム障害", "インターネット障害", "不具合", "開かない", "求人検索", "ログイン"],
     notWorkingHref: "",
     notWorkingLabel: "",

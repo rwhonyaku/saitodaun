@@ -753,7 +753,7 @@ export const STATUS_SITES: SiteConfig[] = [
     name: "ハローワークインターネットサービス",
     url: "https://www.hellowork.mhlw.go.jp",
     category: "government_public",
-    officialStatusUrl: "https://www.mhlw.go.jp/stf/shingi/index.html",
+    officialStatusUrl: "https://www.hellowork.mhlw.go.jp/news/operation_news.html",
     supportUrl: "https://www.hellowork.mhlw.go.jp/member/",
     serviceNote:
       "求人検索や応募機能のみ利用できない障害が発生することがあります。",
