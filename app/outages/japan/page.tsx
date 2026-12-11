@@ -177,6 +177,11 @@ export default function OutagesJapanPage() {
                     </div>
 
                     <div className="mt-3 flex flex-wrap gap-3 text-sm">
+                      {s.id === "x" ? (
+                        <Link className="underline" href="/status/sites/twitter">
+                          今の障害状況・利用者報告 →
+                        </Link>
+                      ) : null}
                       <Link className="underline" href={`/services/${s.id}/not-working`}>
                         不具合ガイド →
                       </Link>

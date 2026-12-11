@@ -1692,6 +1692,11 @@ export default async function Page(props: PageProps) {
             ) : null}
             {activeHero.notWorkingHref ? (
               <p className="mt-2">
+                {isTwitterStatus ? (
+                  <a className="mr-4 inline-flex min-h-11 items-center text-sm font-semibold text-sky-200 underline underline-offset-2" href="#twitter-current-status">
+                    今の障害状況を見る ↓
+                  </a>
+                ) : null}
                 <Link prefetch={false} className="text-sm font-medium text-sky-300 underline underline-offset-2" href={activeHero.notWorkingHref}>
                   {activeHero.notWorkingLabel}
                 </Link>

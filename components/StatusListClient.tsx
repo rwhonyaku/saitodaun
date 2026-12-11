@@ -138,7 +138,7 @@ function getSearchText(site: SiteConfig) {
   );
 }
 
-export default function StatusListClient() {
+export default function StatusListClient({ maintenanceCalendar }: { maintenanceCalendar?: React.ReactNode }) {
   const [results, setResults] = useState<Record<string, CheckResult | null>>({});
   const [loading, setLoading] = useState<Record<string, boolean>>({});
   const [favorites, setFavorites] = useState<string[]>([]);
@@ -313,6 +313,8 @@ export default function StatusListClient() {
           </div>
           </div>
         </header>
+
+        {maintenanceCalendar}
 
         <section className="mb-10">
           <h2 className="mb-4 text-base font-bold text-slate-950">
