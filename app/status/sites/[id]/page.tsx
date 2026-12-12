@@ -298,6 +298,21 @@ const statusOverrides: Record<string, { title: string; description: string }> = 
     description:
       "JCBのサイト接続、MyJCB、オンライン決済、J/Secureの本人認証を切り分けます。サイトが開いていても決済や認証だけ失敗する場合があります。",
   },
+  "rakuten-card": {
+    title: "楽天カード障害・不具合｜e-NAVIにログインできない時の状況",
+    description:
+      "楽天カードのサイト接続と利用者報告を確認します。楽天e-NAVIのログイン、利用明細、カード決済だけ失敗する場合は、影響範囲を切り分けます。",
+  },
+  mizuho: {
+    title: "みずほ銀行障害・不具合｜みずほダイレクトが使えない時の状況",
+    description:
+      "みずほ銀行のサイト接続と利用者報告を確認します。みずほダイレクトのログイン、振込、アプリだけ使えない場合は、メンテナンスや一部機能の問題も確認します。",
+  },
+  "e-tax": {
+    title: "e-Tax障害・不具合｜ログイン・送信できない時の状況",
+    description:
+      "e-Taxのサイト接続と利用者報告を確認します。ログイン、申告書の送信だけ失敗する場合は、利用可能時間やメンテナンスと切り分けます。",
+  },
   "hello-work": {
     title: "ハローワークシステム障害｜インターネットサービスの現在状況",
     description:
@@ -1229,6 +1244,33 @@ const statusHero: Record<string, StatusHero> = {
     secondaryReinforcement:
       "決済が止まった時は再試行の前に利用履歴を確認。本人認証だけ失敗する場合はJ/Secureの設定と認証方法を確認してください。",
     symptomChips: ["決済できない", "本人認証できない", "J/Secure", "MyJCB", "ログインできない"],
+    notWorkingHref: "",
+    notWorkingLabel: "",
+  },
+  "rakuten-card": {
+    heading: "楽天カードの障害・e-NAVIに入れない時の状況",
+    lead: "楽天カードのサイト接続と利用者報告を確認します。サイトが開いても、楽天e-NAVIのログインやカード決済が正常とは限りません。",
+    reinforcement:
+      "e-NAVIだけ入れない時は公式のログイン案内とメンテナンス情報を確認。決済だけ失敗する時は利用履歴と利用店舗を確認してください。",
+    symptomChips: ["楽天e-NAVI", "ログインできない", "明細が見られない", "決済できない", "メンテナンス"],
+    notWorkingHref: "",
+    notWorkingLabel: "",
+  },
+  mizuho: {
+    heading: "みずほ銀行の障害・みずほダイレクトの状況",
+    lead: "みずほ銀行のサイト接続と利用者報告を確認します。サイトが開いても、みずほダイレクトのログインや振込が使えるとは限りません。",
+    reinforcement:
+      "ダイレクトだけ使えない時は公式のお知らせでメンテナンス対象と時間を確認。振込で止まった場合は再操作の前に取引履歴を確認してください。",
+    symptomChips: ["みずほダイレクト", "ログインできない", "振込できない", "アプリが使えない", "メンテナンス"],
+    notWorkingHref: "",
+    notWorkingLabel: "",
+  },
+  "e-tax": {
+    heading: "e-Taxの障害・ログインや送信ができない時の状況",
+    lead: "e-Taxのサイト接続と利用者報告を確認します。トップページが開いても、受付システムへのログインや申告データの送信ができるとは限りません。",
+    reinforcement:
+      "ログインや送信だけ失敗する時は、公式の利用可能時間とメンテナンス情報を確認。送信後に止まった場合は再送の前に受付結果を確認してください。",
+    symptomChips: ["ログインできない", "送信できない", "受付システム", "メンテナンス", "エラー"],
     notWorkingHref: "",
     notWorkingLabel: "",
   },
