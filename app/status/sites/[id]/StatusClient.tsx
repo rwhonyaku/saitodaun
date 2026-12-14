@@ -1,5 +1,6 @@
 "use client";
 
+import JalanMaintenanceNotice from "./JalanMaintenanceNotice";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
@@ -1139,6 +1140,7 @@ export default function StatusClient({
                   </p>
                 </section>
               ) : null}
+              {isJalanStatus ? <JalanMaintenanceNotice /> : null}
               {rakutenPaySituation ? (
                 <section className="mt-4 rounded-xl border border-black/10 bg-white/75 p-3" aria-labelledby="rakuten-pay-current-status">
                   <h2 id="rakuten-pay-current-status" className="text-xs font-bold text-slate-900">楽天ペイの現在状況</h2>
