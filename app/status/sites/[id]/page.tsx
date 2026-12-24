@@ -393,6 +393,38 @@ const statusOverrides: Record<string, { title: string; description: string }> = 
     description:
       "じゃらんで今日システム障害やエラーが発生しているか、現在状況を確認できます。宿泊検索、ログイン、予約手続き、決済だけ失敗する場合も切り分けます。",
   },
+  "rakuten-travel": {
+    title: "楽天トラベル障害・不具合｜予約できない時の状況",
+    description: "楽天トラベルの接続状況と利用者報告を確認。検索、ログイン、予約確定、決済のどこで止まるかを切り分けます。",
+  },
+  facebook: {
+    title: "Facebook障害・不具合｜ログイン・投稿できない時の状況",
+    description: "Facebookの接続状況と利用者報告を確認。ログイン、フィード表示、投稿だけ失敗する場合を切り分けます。",
+  },
+  spotify: {
+    title: "Spotify障害・不具合｜再生できない時の状況",
+    description: "Spotifyの接続状況と利用者報告を確認。アプリが開かない、楽曲だけ再生できない、検索だけ失敗する場合を切り分けます。",
+  },
+  nuro: {
+    title: "NURO光の通信障害｜繋がらない・遅い時の状況",
+    description: "NURO光の利用者報告と公式の障害情報を確認。自宅だけ繋がらない場合と、地域で広がる通信障害を切り分けます。",
+  },
+  nintendo: {
+    title: "任天堂のネットワーク障害｜オンラインで遊べない時の状況",
+    description: "任天堂の公式ネットワーク情報と利用者報告を確認。ゲームのオンライン機能だけ使えない場合と、広い接続障害を切り分けます。",
+  },
+  "app-store": {
+    title: "App Store障害・不具合｜ダウンロードできない時の状況",
+    description: "App Storeの接続状況とAppleのシステム状況を確認。検索、ダウンロード、アプリ更新だけ失敗する場合を切り分けます。",
+  },
+  "epic-games": {
+    title: "Epic Games障害・不具合｜ログイン・購入できない時の状況",
+    description: "Epic Gamesの公式ステータスと利用者報告を確認。ストア、ログイン、購入、ゲームのオンライン機能の影響範囲を切り分けます。",
+  },
+  "rakuten-mobile": {
+    title: "楽天モバイルの通信障害｜圏外・繋がらない時の状況",
+    description: "楽天モバイルの公式情報と利用者報告を確認。地域の通信障害か、自分の端末・SIM・回線設定の問題かを切り分けます。",
+  },
 };
 
 type StatusHero = {
@@ -1608,6 +1640,62 @@ const statusHero: Record<string, StatusHero> = {
     ],
     notWorkingHref: "",
     notWorkingLabel: "",
+  },
+  "rakuten-travel": {
+    heading: "楽天トラベルで予約できない時の障害状況",
+    lead: "サイトへの接続と利用者報告を確認します。検索画面が開いても、ログインや予約確定まで成功するとは限りません。",
+    reinforcement: "予約確定画面で止まった場合は再操作の前に予約履歴と確認メールを見て、重複予約を避けてください。",
+    symptomChips: ["予約できない", "ログインできない", "決済エラー", "検索できない"],
+    notWorkingHref: "", notWorkingLabel: "",
+  },
+  facebook: {
+    heading: "Facebookの障害・ログインできない時の状況",
+    lead: "サイトへの接続と利用者報告を確認します。サイトが開いても、ログインや投稿だけ失敗する場合があります。",
+    reinforcement: "ログインだけ失敗する時は別端末でも同じかを確認し、投稿だけ失敗する時は下書きや公開状態を確認してください。",
+    symptomChips: ["ログインできない", "投稿できない", "フィードが見られない"],
+    notWorkingHref: "", notWorkingLabel: "",
+  },
+  spotify: {
+    heading: "Spotifyが再生できない時の障害状況",
+    lead: "サイトへの接続と利用者報告を確認します。サイトが開いても、アプリの楽曲再生までは判定できません。",
+    reinforcement: "複数の曲・端末・回線で同じ症状か確認。ダウンロード済みの曲だけ再生できる場合は通信経路も疑ってください。",
+    symptomChips: ["再生できない", "検索できない", "アプリが開かない"],
+    notWorkingHref: "", notWorkingLabel: "",
+  },
+  nuro: {
+    heading: "NURO光が繋がらない・遅い時の障害状況",
+    lead: "利用者報告と公式の障害情報を確認します。このサイトからNURO光の各家庭の回線状態は測定できません。",
+    reinforcement: "同じ回線の複数端末で使えないなら、ONU・ルーターのランプと公式の地域別障害情報を確認してください。",
+    symptomChips: ["繋がらない", "速度が遅い", "地域の障害", "ONU"],
+    notWorkingHref: "", notWorkingLabel: "",
+  },
+  nintendo: {
+    heading: "任天堂のオンライン障害・メンテナンス状況",
+    lead: "公式ネットワーク情報と利用者報告を確認します。任天堂のサイトが開いても、ゲームのオンライン対戦が使えるとは限りません。",
+    reinforcement: "特定タイトルだけ使えない時はそのタイトルの案内を確認し、複数タイトルで失敗する時は本体の接続テストも確認してください。",
+    symptomChips: ["オンライン対戦", "ログインできない", "メンテナンス"],
+    notWorkingHref: "", notWorkingLabel: "",
+  },
+  "app-store": {
+    heading: "App Storeでダウンロードできない時の障害状況",
+    lead: "ストアへの接続とAppleのシステム状況を確認します。ストアが開いても、購入やアプリ更新が成功するとは限りません。",
+    reinforcement: "特定アプリだけ止まるならそのアプリの提供状況を確認。すべての更新が止まるなら端末の空き容量と通信を確認してください。",
+    symptomChips: ["ダウンロードできない", "更新できない", "購入できない"],
+    notWorkingHref: "", notWorkingLabel: "",
+  },
+  "epic-games": {
+    heading: "Epic Gamesの障害・ログインできない時の状況",
+    lead: "公式ステータスと利用者報告を確認します。ストアが開いても、アカウント認証やゲーム側のオンライン機能は別に影響を受ける場合があります。",
+    reinforcement: "購入だけ失敗する時は再操作前に注文履歴を確認し、特定ゲームだけ失敗する時は公式ステータスの対象サービスを確認してください。",
+    symptomChips: ["ログインできない", "購入できない", "ゲームに接続できない"],
+    notWorkingHref: "", notWorkingLabel: "",
+  },
+  "rakuten-mobile": {
+    heading: "楽天モバイルが圏外・繋がらない時の障害状況",
+    lead: "公式情報と利用者報告を確認します。サイトへの接続結果だけでは、端末の通話やモバイルデータ通信の状態は分かりません。",
+    reinforcement: "Wi-Fiを切ってモバイル通信を確認し、同じ地域の障害情報がなければ機内モード・SIM設定・端末再起動を順に確認してください。",
+    symptomChips: ["圏外", "通信できない", "通話できない", "地域の障害"],
+    notWorkingHref: "", notWorkingLabel: "",
   },
   "rakuten-pay": {
     heading: "楽天ペイの障害は今？支払いできない時の状況",
