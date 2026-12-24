@@ -258,7 +258,7 @@ export default function OutageReportPanel({
         <button
           type="button"
           onClick={() => setShowOptions((value) => !value)}
-          className="rounded-xl bg-sky-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-sky-700"
+          className="min-h-11 rounded-xl bg-sky-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-sky-700"
         >
           問題を報告する
         </button>
@@ -329,7 +329,7 @@ export default function OutageReportPanel({
                 type="button"
                 disabled={submitting !== null}
                 onClick={() => submitReport(option.type)}
-                className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-left text-xs font-medium text-slate-700 hover:border-sky-300 hover:bg-sky-50 disabled:opacity-60"
+                className="min-h-11 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-left text-xs font-medium text-slate-700 hover:border-sky-300 hover:bg-sky-50 disabled:opacity-60"
               >
                 {submitting === option.type ? "送信中..." : option.label}
               </button>
