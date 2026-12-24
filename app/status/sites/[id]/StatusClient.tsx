@@ -12,6 +12,7 @@ import { isReportingServiceId } from "@/lib/outageReports";
 import { getStatusRelatedServices } from "@/lib/statusRelatedServices";
 import type { CheckResult } from "@/lib/checkTypes";
 import { getGuideHrefFromResult as getSharedGuideHref } from "@/lib/errorGuideMap";
+import StatusFavoriteButton from "@/components/StatusFavoriteButton";
 
 function getGuideHrefFromResult(result: CheckResult | null): string | null {
   if (!result) return null;
@@ -951,6 +952,7 @@ export default function StatusClient({
   return (
     <main className="flex-1 bg-slate-50">
       <div className="px-0 py-0 text-sm text-slate-700">
+        <StatusFavoriteButton id={site.id} name={site.name} />
         <div
           role="status"
           aria-live="polite"

@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { STATUS_SITES, type SiteConfig } from "@/lib/statusSites";
+import { STATUS_SITES, getSiteById, type SiteConfig } from "@/lib/statusSites";
 import {
   SITE_CATEGORIES,
   CATEGORY_ORDER,
@@ -11,8 +11,8 @@ import {
 import { getGuideHrefFromResult } from "@/lib/errorGuideMap";
 import { isReportingServiceId } from "@/lib/outageReports";
 import type { CheckResult } from "@/lib/checkTypes";
+import { readStatusFavorites, writeStatusFavorites } from "@/lib/statusFavorites";
 
-const FAVORITES_KEY = "saitodaun_status_favorites";
 const INITIAL_VISIBLE_SERVICES = 40;
 
 const QUICK_SERVICE_MARKS: Record<string, string> = {
@@ -142,21 +142,17 @@ export default function StatusListClient({ maintenanceCalendar }: { maintenanceC
   const [results, setResults] = useState<Record<string, CheckResult | null>>({});
   const [loading, setLoading] = useState<Record<string, boolean>>({});
   const [favorites, setFavorites] = useState<string[]>([]);
+  const [favoritesReady, setFavoritesReady] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [reportSignals, setReportSignals] = useState<Record<string, ReportSignal>>({});
+  const [reportsState, setReportsState] = useState<"loading" | "ready" | "error">("loading");
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_SERVICES);
 
   const categoryCounts = getCategoryCounts();
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    try {
-      const stored = window.localStorage.getItem(FAVORITES_KEY);
-      if (stored) {
-        const parsed = JSON.parse(stored);
-        if (Array.isArray(parsed)) setFavorites(parsed);
-      }
-    } catch {}
+    setFavorites(readStatusFavorites());
+    setFavoritesReady(true);
   }, []);
 
   useEffect(() => {
@@ -171,8 +167,11 @@ export default function StatusListClient({ maintenanceCalendar }: { maintenanceC
         setReportSignals(
           Object.fromEntries(data.services.map((service) => [service.serviceId, service.level]))
         );
+        setReportsState("ready");
       })
-      .catch(() => {});
+      .catch(() => {
+        if (active) setReportsState("error");
+      });
 
     return () => {
       active = false;
@@ -181,11 +180,7 @@ export default function StatusListClient({ maintenanceCalendar }: { maintenanceC
 
   const saveFavorites = (next: string[]) => {
     setFavorites(next);
-    try {
-      if (typeof window !== "undefined") {
-        window.localStorage.setItem(FAVORITES_KEY, JSON.stringify(next));
-      }
-    } catch {}
+    writeStatusFavorites(next);
   };
 
   const toggleFavorite = (id: string) => {
@@ -197,6 +192,7 @@ export default function StatusListClient({ maintenanceCalendar }: { maintenanceC
   };
 
   const isFavorite = (id: string) => favorites.includes(id);
+  const savedSites = favorites.map((id) => getSiteById(id)).filter((site): site is SiteConfig => Boolean(site));
 
   const sortedSites = useMemo(() => {
     return [...STATUS_SITES].sort((a, b) => {
@@ -313,6 +309,48 @@ export default function StatusListClient({ maintenanceCalendar }: { maintenanceC
           </div>
           </div>
         </header>
+
+        <section id="saved-services" className="mb-8 scroll-mt-20 rounded-2xl border border-sky-200 bg-white p-5 shadow-sm sm:p-6" aria-labelledby="saved-services-title">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <h2 id="saved-services-title" className="text-lg font-bold text-slate-950">保存したサービス</h2>
+            <span className="text-xs text-slate-500">この端末に保存・通知は送信されません</span>
+          </div>
+          {!favoritesReady ? (
+            <p className="mt-3 text-sm text-slate-500" role="status">保存したサービスを読み込んでいます...</p>
+          ) : savedSites.length === 0 ? (
+            <p className="mt-3 text-sm leading-6 text-slate-600">気になるサービスを下の一覧で★にすると、ここからすぐ確認できます。</p>
+          ) : (
+            <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+              {savedSites.map((site) => {
+                const signal = reportSignals[site.id];
+                const signalLabel = !isReportingServiceId(site.id)
+                  ? "利用者報告対象外"
+                  : reportsState === "error"
+                    ? "利用者報告を取得できません"
+                    : reportsState === "loading"
+                      ? "利用者報告を確認中"
+                      : !signal
+                        ? "利用者報告データなし"
+                      : signal === "spike"
+                        ? "報告が急増"
+                        : signal === "elevated"
+                          ? "報告が増加"
+                          : "報告は通常範囲";
+                return (
+                  <li key={site.id} className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
+                    <div className="min-w-0">
+                      <Link href={`/status/sites/${site.id}`} prefetch={false} className="inline-flex min-h-11 items-center font-semibold text-slate-900 underline decoration-slate-300 underline-offset-4 hover:text-sky-700">
+                        {site.name}
+                      </Link>
+                      <p className={`text-[11px] ${signal === "spike" ? "text-rose-700" : signal === "elevated" ? "text-amber-700" : "text-slate-500"}`}>{signalLabel}</p>
+                    </div>
+                    <button type="button" onClick={() => toggleFavorite(site.id)} aria-label={`${site.name}を保存から削除`} className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg text-xl text-amber-500 hover:bg-slate-100">★</button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
 
         {maintenanceCalendar}
 

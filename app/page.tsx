@@ -22,6 +22,7 @@ export const metadata: Metadata = {
 
 const primaryNavLinks = [
   { href: "/status", label: "サービス障害を見る" },
+  { href: "/status#saved-services", label: "保存したサービスを見る" },
   { href: "/outages/japan", label: "国内の障害を見る" },
   { href: "/services", label: "サービス別に確認" },
   { href: "/troubleshooting-dns", label: "DNSを確認" },
