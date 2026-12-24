@@ -264,6 +264,27 @@ export default function OutageReportPanel({
         </button>
       </div>
 
+      {showOptions ? (
+        <div className="mt-4 border-t border-slate-200 pt-4">
+          <p className="text-xs font-semibold text-slate-900">当てはまる症状を1つ選んでください</p>
+          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+            {options.map((option) => (
+              <button
+                key={option.type}
+                type="button"
+                disabled={submitting !== null}
+                onClick={() => submitReport(option.type)}
+                className="min-h-11 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-left text-xs font-medium text-slate-700 hover:border-sky-300 hover:bg-sky-50 disabled:opacity-60"
+              >
+                {submitting === option.type ? "送信中..." : option.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : null}
+
+      {message ? <p className="mt-3 text-xs leading-relaxed text-slate-600" role="status">{message}</p> : null}
+
       {!loading && summary ? (
         <div
           className={`mt-4 rounded-lg border px-3 py-2 text-xs leading-relaxed ${
@@ -318,27 +339,6 @@ export default function OutageReportPanel({
           ) : null}
         </div>
       ) : null}
-
-      {showOptions ? (
-        <div className="mt-4 border-t border-slate-200 pt-4">
-          <p className="text-xs font-semibold text-slate-900">当てはまる症状を1つ選んでください</p>
-          <div className="mt-3 grid gap-2 sm:grid-cols-2">
-            {options.map((option) => (
-              <button
-                key={option.type}
-                type="button"
-                disabled={submitting !== null}
-                onClick={() => submitReport(option.type)}
-                className="min-h-11 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-left text-xs font-medium text-slate-700 hover:border-sky-300 hover:bg-sky-50 disabled:opacity-60"
-              >
-                {submitting === option.type ? "送信中..." : option.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      ) : null}
-
-      {message ? <p className="mt-3 text-xs leading-relaxed text-slate-600" role="status">{message}</p> : null}
 
       <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-500">
         <span>利用者報告はHTTP接続チェックや公式発表とは別の参考情報です。</span>
