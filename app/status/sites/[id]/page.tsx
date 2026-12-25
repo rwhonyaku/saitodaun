@@ -5,6 +5,7 @@ import { getSiteById, SITE_CATEGORIES, STATUS_SITES } from "@/lib/statusSites";
 import StatusClient from "./StatusClient";
 import { SITE } from "@/lib/siteMeta";
 import IMobileAd from "@/components/ads/IMobileAd";
+import { alertSignupEnabled } from "@/lib/alertSignupServer";
 
 type PageProps = {
   params: Promise<{ id: string }>;
@@ -1865,6 +1866,7 @@ export default async function Page(props: PageProps) {
       <section className="mb-8">
         <StatusClient
           id={site.id}
+          emailAlertSignupEnabled={alertSignupEnabled}
           selfCheckHref={activeHero?.notWorkingHref || undefined}
           selfCheckLabel={activeHero?.notWorkingLabel || undefined}
         />

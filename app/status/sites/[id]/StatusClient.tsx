@@ -90,10 +90,12 @@ function formatJstDateTime(value: string) {
 
 export default function StatusClient({
   id: propId,
+  emailAlertSignupEnabled,
   selfCheckHref,
   selfCheckLabel,
 }: {
   id: string;
+  emailAlertSignupEnabled?: boolean;
   selfCheckHref?: string;
   selfCheckLabel?: string;
 }) {
@@ -1439,7 +1441,7 @@ export default function StatusClient({
           )}
         </div>
 
-        <OutageReportPanel serviceId={site.id} onSummaryChange={setCommunitySummary} />
+        <OutageReportPanel serviceId={site.id} emailAlertSignupEnabled={emailAlertSignupEnabled} onSummaryChange={setCommunitySummary} />
 
         {isPrimeVideoStatus && (
           <section className="mt-6 rounded-xl bg-white p-4 shadow-sm">

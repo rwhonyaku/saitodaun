@@ -137,9 +137,11 @@ function ReportTimeline({ summary }: { summary: ReportSummary }) {
 
 export default function OutageReportPanel({
   serviceId,
+  emailAlertSignupEnabled = false,
   onSummaryChange,
 }: {
   serviceId: string;
+  emailAlertSignupEnabled?: boolean;
   onSummaryChange?: (summary: ReportSummary) => void;
 }) {
   const enabled = isReportingServiceId(serviceId);
@@ -153,6 +155,10 @@ export default function OutageReportPanel({
   const [history, setHistory] = useState<ReportHistory | null>(null);
   const [historyLoading, setHistoryLoading] = useState(false);
   const [historyError, setHistoryError] = useState(false);
+  const [alertEmail, setAlertEmail] = useState("");
+  const [alertConsent, setAlertConsent] = useState(false);
+  const [alertSubmitting, setAlertSubmitting] = useState(false);
+  const [alertMessage, setAlertMessage] = useState<string | null>(null);
 
   const loadSummary = useCallback(async () => {
     if (!enabled) return;
@@ -223,6 +229,29 @@ export default function OutageReportPanel({
       setMessage(error instanceof Error ? error.message : "報告を送信できませんでした。");
     } finally {
       setSubmitting(null);
+    }
+  };
+
+  const subscribeToAlerts = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!alertConsent) return;
+    setAlertSubmitting(true);
+    setAlertMessage(null);
+    try {
+      const response = await fetch("/api/alerts/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ serviceId, email: alertEmail, consent: alertConsent }),
+      });
+      const data = await response.json() as { message?: string; error?: string };
+      if (!response.ok) throw new Error(data.error || "申し込みを処理できませんでした。");
+      setAlertMessage(data.message || "確認メールをご確認ください。");
+      setAlertEmail("");
+      setAlertConsent(false);
+    } catch (error) {
+      setAlertMessage(error instanceof Error ? error.message : "申し込みを処理できませんでした。");
+    } finally {
+      setAlertSubmitting(false);
     }
   };
 
@@ -312,6 +341,21 @@ export default function OutageReportPanel({
       ) : null}
 
       {!loading && summary ? <ReportTimeline summary={summary} /> : null}
+
+      {emailAlertSignupEnabled ? (
+        <form onSubmit={subscribeToAlerts} className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4" aria-labelledby="report-alert-title">
+          <h3 id="report-alert-title" className="text-sm font-bold text-slate-900">このサービスの報告が急増したらメールで通知</h3>
+          <p className="mt-1 text-xs leading-5 text-slate-600">異なる利用者からの報告が急増した場合に限ります。障害の公式確認や復旧を知らせるものではありません。</p>
+          <label htmlFor="report-alert-email" className="mt-3 block text-xs font-semibold text-slate-800">メールアドレス</label>
+          <input id="report-alert-email" type="email" required autoComplete="email" maxLength={254} value={alertEmail} onChange={(event) => setAlertEmail(event.target.value)} className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm sm:max-w-sm" placeholder="you@example.com" />
+          <label className="mt-3 flex items-start gap-2 text-xs leading-5 text-slate-700">
+            <input type="checkbox" required checked={alertConsent} onChange={(event) => setAlertConsent(event.target.checked)} className="mt-1" />
+            <span>このサービスの障害報告メール通知を希望します。確認メールのリンクを押した後に有効になり、通知メールからいつでも解除できます。広告・宣伝メールは送りません。</span>
+          </label>
+          <button type="submit" disabled={alertSubmitting || !alertConsent} className="mt-3 min-h-11 rounded-lg bg-sky-600 px-4 text-xs font-bold text-white hover:bg-sky-700 disabled:opacity-50">{alertSubmitting ? "送信中..." : "確認メールを送る"}</button>
+          {alertMessage ? <p className="mt-2 text-xs text-slate-700" role="status">{alertMessage}</p> : null}
+        </form>
+      ) : null}
 
       {!loading && summary ? (
         <div className="mt-4 border-t border-slate-200 pt-4">

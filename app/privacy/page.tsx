@@ -14,7 +14,7 @@ export default function PrivacyPage() {
 
       <p className="mb-6">
         {SITE.name}
-        （以下「当サイト」）は、ユーザーのプライバシー保護を重視しています。当サイトが提供する接続チェックサービスにおいて、氏名、住所、電話番号等の直接的な個人情報を取得することはありません。
+        （以下「当サイト」）は、ユーザーのプライバシー保護を重視しています。接続チェックでは氏名、住所、電話番号を求めません。障害報告メール通知に申し込む場合のみ、通知先のメールアドレスを取得します。
       </p>
 
       <h2 className="mb-3 mt-8 text-lg font-semibold">1. 自動的に収集される情報</h2>
@@ -27,6 +27,9 @@ export default function PrivacyPage() {
         <li>アクセス日時および閲覧状況</li>
         <li>リファラ情報</li>
       </ul>
+
+      <h2 className="mb-3 mt-8 text-lg font-semibold">障害報告メール通知</h2>
+      <p className="mb-4">申し込み時に指定されたメールアドレス、対象サービス、同意・確認・解除の日時を、通知の管理と不正利用防止のために保存します。確認リンクを押すまでは通知を有効にしません。メールアドレスは広告配信やアフィリエイト案内には使用しません。通知メールの解除リンクから配信を停止できます。</p>
 
       <h2 className="mb-3 mt-8 text-lg font-semibold">2. 広告配信と Cookie について</h2>
       <p className="mb-4">
