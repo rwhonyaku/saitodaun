@@ -60,7 +60,8 @@ export async function GET(request: Request) {
     let delivery: Delivery | null;
     try { delivery = await callRpc<Delivery | null>("claim_alert_delivery", {}); }
     catch (error) { errors.push(error instanceof Error ? error.message : "Delivery claim failed"); break; }
-    if (!delivery) break;
+    // PostgREST serializes a null composite result as an object with null fields.
+    if (!delivery?.id) break;
     try {
       await send(delivery);
       await callRpc("finish_alert_delivery", { p_id: delivery.id, p_sent: true });
