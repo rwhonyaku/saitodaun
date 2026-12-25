@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SITE } from "@/lib/siteMeta";
 
 export const metadata: Metadata = {
@@ -28,36 +29,41 @@ export default function PrivacyPage() {
         <li>リファラ情報</li>
       </ul>
 
-      <h2 className="mb-3 mt-8 text-lg font-semibold">障害報告メール通知</h2>
-      <p className="mb-4">申し込み時に指定されたメールアドレス、対象サービス、同意・確認・解除の日時を、通知の管理と不正利用防止のために保存します。確認リンクを押すまでは通知を有効にしません。メールアドレスは広告配信やアフィリエイト案内には使用しません。通知メールの解除リンクから配信を停止できます。</p>
+      <h2 className="mb-3 mt-8 text-lg font-semibold">2. 障害報告メール通知</h2>
+      <p className="mb-4">
+        申し込み時に指定されたメールアドレスと対象サービス、申し込み・確認・解除の日時を、通知の管理のために保存します。不正な申し込みを抑えるため、申し込み元のIPアドレスから生成したハッシュ値と日時も記録します。確認リンクは24時間で無効になり、利用者が確認ボタンを押すまで通知は有効になりません。
+      </p>
+      <p className="mb-4">
+        確認メールの送信にはResendを利用し、送信先アドレスとメール本文を同社に渡します。登録情報はSupabaseで管理します。現在は先行登録の動作確認中で、障害通知メールはまだ送信していません。メールアドレスを広告配信やアフィリエイト案内には使用しません。解除後は配信停止状態を記録します。登録情報の削除を希望する場合は<Link href="/contact" className="text-blue-700 underline">お問い合わせ</Link>からご連絡ください。
+      </p>
 
-      <h2 className="mb-3 mt-8 text-lg font-semibold">2. 広告配信と Cookie について</h2>
+      <h2 className="mb-3 mt-8 text-lg font-semibold">3. 広告配信と Cookie について</h2>
       <p className="mb-4">
         当サイトでは、第三者配信の広告サービスを利用する場合があります。これらの事業者は、ユーザーの興味に応じた広告配信や配信計測のために Cookie 等を利用することがあります。Cookie により個人を直接特定する情報を取得するものではありません。
       </p>
 
-      <h2 className="mb-3 mt-8 text-lg font-semibold">3. アクセス解析について</h2>
+      <h2 className="mb-3 mt-8 text-lg font-semibold">4. アクセス解析について</h2>
       <p className="mb-4">
         当サイトでは、利用状況の把握のために Google アナリティクスを使用しています。Google アナリティクスは Cookie を利用してデータを収集しますが、収集されるデータは匿名化されており、個人を特定するものではありません。
       </p>
 
-      <h2 className="mb-3 mt-8 text-lg font-semibold">4. アフィリエイトプログラムについて</h2>
+      <h2 className="mb-3 mt-8 text-lg font-semibold">5. アフィリエイトプログラムについて</h2>
       <p className="mb-4">
         当サイトは、もしもアフィリエイト等のアフィリエイトプログラムに参加しています。紹介リンクが掲載される場合は、必要に応じてPR表記や広告・アフィリエイト表記を行います。
       </p>
 
-      <h2 className="mb-3 mt-8 text-lg font-semibold">5. 免責事項</h2>
+      <h2 className="mb-3 mt-8 text-lg font-semibold">6. 免責事項</h2>
       <p className="mb-4">
         当サイトでは、可能な限り正確な情報を掲載するよう努めていますが、その正確性や完全性を保証するものではありません。当サイトの情報に基づいて生じた損害等について、一切の責任を負いかねます。
       </p>
 
-      <h2 className="mb-3 mt-8 text-lg font-semibold">6. ポリシーの変更</h2>
+      <h2 className="mb-3 mt-8 text-lg font-semibold">7. ポリシーの変更</h2>
       <p className="mb-4">
         本ポリシーは、法令改正や運営方針の変更に応じて、予告なく見直す場合があります。
       </p>
 
       <footer className="mt-10 border-t pt-6">
-        <p className="text-xs text-slate-500">最終更新日: 2026-05-03</p>
+        <p className="text-xs text-slate-500">最終更新日: 2026-12-26</p>
       </footer>
     </div>
   );
