@@ -9,7 +9,8 @@ function config() {
   const url = process.env.SUPABASE_URL?.replace(/\/$/, "");
   const secretKey = process.env.SUPABASE_SECRET_KEY;
   const hashSecret = process.env.REPORT_HASH_SECRET;
-  const resendKey = process.env.RESEND_API_KEY;
+  // Accept the existing Vercel secret name until it can be rotated to RESEND_API_KEY.
+  const resendKey = process.env.RESEND_API_KEY || process.env.RESENT_API_KEY;
   if (!url || !secretKey || !hashSecret || !resendKey) throw new Error("Alert signup configuration is incomplete");
   return { url, secretKey, hashSecret, resendKey };
 }
