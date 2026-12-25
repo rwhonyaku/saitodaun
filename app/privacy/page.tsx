@@ -34,7 +34,7 @@ export default function PrivacyPage() {
         申し込み時に指定されたメールアドレスと対象サービス、申し込み・確認・解除の日時を、通知の管理のために保存します。不正な申し込みを抑えるため、申し込み元のIPアドレスから生成したハッシュ値と日時も記録します。確認リンクは24時間で無効になり、利用者が確認ボタンを押すまで通知は有効になりません。
       </p>
       <p className="mb-4">
-        確認メールの送信にはResendを利用し、送信先アドレスとメール本文を同社に渡します。登録情報はSupabaseで管理します。現在は先行登録の動作確認中で、障害通知メールはまだ送信していません。メールアドレスを広告配信やアフィリエイト案内には使用しません。解除後は配信停止状態を記録します。登録情報の削除を希望する場合は<Link href="/contact" className="text-blue-700 underline">お問い合わせ</Link>からご連絡ください。
+        確認メール、障害報告の急増通知、解除用リンクの送信にはResendを利用し、送信先アドレスとメール本文を同社に渡します。登録情報と通知の送信履歴はSupabaseで管理します。メールアドレスを広告配信やアフィリエイト案内には使用しません。<Link href="/api/alerts/manage" className="text-blue-700 underline">通知の解除</Link>はいつでも可能です。解除後は配信停止状態を記録します。登録情報の削除を希望する場合は<Link href="/contact" className="text-blue-700 underline">お問い合わせ</Link>からご連絡ください。
       </p>
 
       <h2 className="mb-3 mt-8 text-lg font-semibold">3. 広告配信と Cookie について</h2>

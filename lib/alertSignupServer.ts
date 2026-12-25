@@ -20,7 +20,7 @@ function clientHash(request: Request, secret: string) {
   return createHmac("sha256", secret).update(`alert-signup:${ip}`).digest("hex");
 }
 
-async function callRpc<T>(name: string, body: Record<string, unknown>): Promise<T> {
+export async function callRpc<T>(name: string, body: Record<string, unknown>): Promise<T> {
   const { url, secretKey } = config();
   const response = await fetch(`${url}/rest/v1/rpc/${name}`, {
     method: "POST",
@@ -84,4 +84,25 @@ export function verifyUnsubscribe(subscriptionId: string, signature: string) {
 
 export async function unsubscribeAlert(subscriptionId: string) {
   return callRpc<boolean>("unsubscribe_alert_subscription", { p_id: subscriptionId });
+}
+
+export async function requestAlertManagement(request: Request, serviceId: ReportingServiceId, email: string) {
+  const { hashSecret, resendKey } = config();
+  const id = await callRpc<string | null>("request_alert_management", {
+    p_service_id: serviceId,
+    p_email: email,
+    p_client_hash: clientHash(request, hashSecret),
+  });
+  if (!id) return;
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json", "Idempotency-Key": `alert-manage/${id}/${Math.floor(Date.now() / 900000)}` },
+    body: JSON.stringify({
+      from: "サイトダウン <alerts@mail.xn--ecke7b4bzb0s.com>", to: [email],
+      subject: `【通知の解除】${getReportingServiceLabel(serviceId)}｜サイトダウン`,
+      text: `${getReportingServiceLabel(serviceId)}の障害報告メール通知を解除するには、以下のリンクを開いて「通知を解除する」を押してください。\n${makeUnsubscribeUrl(id)}\n\n心当たりがなければ、このメールは無視してください。\n\nサイトダウン`,
+    }),
+    cache: "no-store", signal: AbortSignal.timeout(10_000),
+  });
+  if (!response.ok) throw new Error(`Management email failed: ${response.status}`);
 }

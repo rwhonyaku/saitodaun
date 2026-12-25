@@ -344,16 +344,17 @@ export default function OutageReportPanel({
 
       {emailAlertSignupEnabled ? (
         <form onSubmit={subscribeToAlerts} className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4" aria-labelledby="report-alert-title">
-          <h3 id="report-alert-title" className="text-sm font-bold text-slate-900">障害報告メール通知の先行登録</h3>
-          <p className="mt-1 text-xs leading-5 text-slate-600">現在は登録と解除の動作確認中で、障害通知メールはまだ送信していません。開始後は異なる利用者からの報告が急増した場合に限り通知します。障害の公式確認や復旧を知らせるものではありません。</p>
+          <h3 id="report-alert-title" className="text-sm font-bold text-slate-900">障害報告メール通知</h3>
+          <p className="mt-1 text-xs leading-5 text-slate-600">異なる利用者からの報告が継続して急増した場合に通知します。サービス側の障害や復旧が公式に確認されたという意味ではありません。</p>
           <label htmlFor="report-alert-email" className="mt-3 block text-xs font-semibold text-slate-800">メールアドレス</label>
           <input id="report-alert-email" type="email" required autoComplete="email" maxLength={254} value={alertEmail} onChange={(event) => setAlertEmail(event.target.value)} className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm sm:max-w-sm" placeholder="you@example.com" />
           <label className="mt-3 flex items-start gap-2 text-xs leading-5 text-slate-700">
             <input type="checkbox" required checked={alertConsent} onChange={(event) => setAlertConsent(event.target.checked)} className="mt-1" />
-            <span>このサービスの障害報告メール通知の先行登録を希望します。確認メールのリンクを押した後に登録されます。解除は確認後に表示されるリンク、またはお問い合わせから依頼できます。広告・宣伝メールは送りません。<a href="/privacy" className="text-sky-700 underline">プライバシーポリシー</a></span>
+            <span>このサービスの障害報告メール通知を希望します。確認メールのリンクを押した後に登録されます。広告・宣伝メールは送りません。<a href="/privacy" className="text-sky-700 underline">プライバシーポリシー</a></span>
           </label>
           <button type="submit" disabled={alertSubmitting || !alertConsent} className="mt-3 min-h-11 rounded-lg bg-sky-600 px-4 text-xs font-bold text-white hover:bg-sky-700 disabled:opacity-50">{alertSubmitting ? "送信中..." : "確認メールを送る"}</button>
           {alertMessage ? <p className="mt-2 text-xs text-slate-700" role="status">{alertMessage}</p> : null}
+          <p className="mt-3 text-xs"><a href={`/api/alerts/manage?serviceId=${serviceId}`} className="text-sky-700 underline">通知を解除する</a></p>
         </form>
       ) : null}
 

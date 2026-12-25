@@ -1,4 +1,5 @@
 {
+  "crons": [{ "path": "/api/alerts/dispatch", "schedule": "*/5 * * * *" }],
   "redirects": [
     {
       "source": "/(.*)",
