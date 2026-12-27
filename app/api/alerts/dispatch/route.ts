@@ -1,6 +1,9 @@
 import { timingSafeEqual } from "node:crypto";
 import { callRpc, makeUnsubscribeUrl } from "@/lib/alertSignupServer";
+import { alertProbeMessage, classifyAlertProbe } from "@/lib/emailAlertPolicy.mjs";
 import { getReportingServiceLabel, REPORTING_SERVICE_IDS, type ReportingServiceId } from "@/lib/outageReports";
+import { getSiteById } from "@/lib/statusSites";
+import type { CheckResult } from "@/lib/checkTypes";
 import { SITE } from "@/lib/siteMeta";
 
 export const runtime = "nodejs";
@@ -27,7 +30,22 @@ async function observe(serviceId: ReportingServiceId) {
   return callRpc<number>("record_alert_observation", { p_service_id: serviceId, p_reading: reading });
 }
 
-async function send(delivery: Delivery) {
+async function checkService(serviceId: ReportingServiceId) {
+  const site = getSiteById(serviceId);
+  if (!site) return "unverified";
+  try {
+    const response = await fetch(`${SITE.origin}/api/check`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ url: site.url }), cache: "no-store", signal: AbortSignal.timeout(10_000),
+    });
+    if (!response.ok) return "unverified";
+    return classifyAlertProbe(await response.json() as CheckResult);
+  } catch {
+    return "unverified";
+  }
+}
+
+async function send(delivery: Delivery, probeContext: string) {
   const resendKey = process.env.RESEND_API_KEY || process.env.RESENT_API_KEY;
   if (!resendKey) throw new Error("Resend configuration is incomplete");
   const name = getReportingServiceLabel(delivery.service_id);
@@ -37,7 +55,7 @@ async function send(delivery: Delivery) {
   const body = {
     from: "サイトダウン <alerts@mail.xn--ecke7b4bzb0s.com>", to: [delivery.email],
     subject: `【障害報告が急増】${name}｜サイトダウン`,
-    text: `${at}時点で、${name}について異なる利用者からの障害報告が急増しています。直近30分の報告者数は${delivery.reporters}人です。\n\nこれは利用者報告に基づく通知です。サービス側の障害が確認された、または復旧したという意味ではありません。公式の案内も確認してください。\n\n現在の報告状況: ${statusUrl}\n\n通知を解除する: ${unsubscribeUrl}\n\nサイトダウン`,
+    text: `${at}時点で、${name}について複数の利用者からの障害報告が急増しています。直近30分の報告者数は${delivery.reporters}人です。\n\n${alertProbeMessage(probeContext)}\n\nこれは利用者報告に基づく通知です。サービス側の障害が確認された、または復旧したという意味ではありません。公式の案内も確認してください。\n\n現在の報告状況: ${statusUrl}\n\n通知を解除する: ${unsubscribeUrl}\n\nサイトダウン`,
   };
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST", headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json", "Idempotency-Key": `alert-delivery/${delivery.id}` },
@@ -56,6 +74,7 @@ export async function GET(request: Request) {
     catch (error) { errors.push(error instanceof Error ? error.message : `Observation failed: ${serviceId}`); }
   }
   let sent = 0;
+  const checks = new Map<ReportingServiceId, Promise<string>>();
   for (let i = 0; i < 50; i++) {
     let delivery: Delivery | null;
     try { delivery = await callRpc<Delivery | null>("claim_alert_delivery", {}); }
@@ -63,7 +82,8 @@ export async function GET(request: Request) {
     // PostgREST serializes a null composite result as an object with null fields.
     if (!delivery?.id) break;
     try {
-      await send(delivery);
+      if (!checks.has(delivery.service_id)) checks.set(delivery.service_id, checkService(delivery.service_id));
+      await send(delivery, await checks.get(delivery.service_id)!);
       await callRpc("finish_alert_delivery", { p_id: delivery.id, p_sent: true });
       sent++;
     } catch (error) {

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { classifyAlertProbe, evaluateSurgeAlert } from "../lib/emailAlertPolicy.mjs";
+import { alertProbeMessage, classifyAlertProbe, evaluateSurgeAlert } from "../lib/emailAlertPolicy.mjs";
 
 const now = Date.parse("2026-12-26T10:10:00.000Z");
 const reading = (minutesAgo, reporters = 8, level = "spike") => ({
@@ -28,4 +28,10 @@ test("website probe adds context but never creates or vetoes a surge", () => {
   assert.equal(classifyAlertProbe({ outcome: "http_error", status: 403, probeBlocked: true }), "unverified");
   assert.equal(evaluateSurgeAlert({ previous: reading(7), current: reading(1), now, check: { outcome: "success", online: true } }).eligible, true);
   assert.equal(evaluateSurgeAlert({ previous: reading(7, 0, "normal"), current: reading(1, 0, "normal"), now, check: { outcome: "http_error", status: 503 } }).eligible, false);
+});
+
+test("alert copy distinguishes an HTTP error, a responding site, and an inconclusive check", () => {
+  assert.match(alertProbeMessage("server_error"), /HTTP 5xxエラー/);
+  assert.match(alertProbeMessage("website_responds"), /一部の機能や地域・回線による問題/);
+  assert.match(alertProbeMessage("unverified"), /判断できませんでした/);
 });
