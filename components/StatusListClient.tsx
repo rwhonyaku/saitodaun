@@ -144,6 +144,7 @@ export default function StatusListClient({ maintenanceCalendar }: { maintenanceC
   const [favorites, setFavorites] = useState<string[]>([]);
   const [favoritesReady, setFavoritesReady] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [directoryMode, setDirectoryMode] = useState<"all" | "reports" | "check">("all");
   const [reportSignals, setReportSignals] = useState<Record<string, ReportSignal>>({});
   const [reportsState, setReportsState] = useState<"loading" | "ready" | "error">("loading");
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_SERVICES);
@@ -205,16 +206,18 @@ export default function StatusListClient({ maintenanceCalendar }: { maintenanceC
 
   const filteredSites = useMemo(() => {
     const query = normalizeSearchText(searchQuery);
-    if (!query) return sortedSites;
-    return sortedSites.filter((site) => getSearchText(site).includes(query));
-  }, [searchQuery, sortedSites]);
+    return sortedSites.filter((site) =>
+      (directoryMode === "all" || isReportingServiceId(site.id) === (directoryMode === "reports")) &&
+      (!query || getSearchText(site).includes(query))
+    );
+  }, [directoryMode, searchQuery, sortedSites]);
 
   const visibleSites = filteredSites.slice(0, visibleCount);
   const remainingSiteCount = filteredSites.length - visibleSites.length;
 
   useEffect(() => {
     setVisibleCount(INITIAL_VISIBLE_SERVICES);
-  }, [searchQuery]);
+  }, [directoryMode, searchQuery]);
 
   const quickLinks = useMemo(() => {
     const ids = [
@@ -289,7 +292,7 @@ export default function StatusListClient({ maintenanceCalendar }: { maintenanceC
             主要サービスの障害・稼働状況一覧
           </h1>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-300">
-            サービス名から個別の接続チェック、利用者報告、公式の確認先へ進めます。必要なサービスだけ確認できます。
+            利用者報告に対応するサービスと、外部からの接続確認のみ行うサービスを分けて探せます。公式の確認先も各ページに掲載しています。
           </p>
           <div className="mt-4 flex flex-wrap gap-3 text-xs">
             <Link
@@ -354,19 +357,23 @@ export default function StatusListClient({ maintenanceCalendar }: { maintenanceC
 
         {maintenanceCalendar}
 
-        <section className="mb-10">
-          <h2 className="mb-4 text-base font-bold text-slate-950">
-            よく確認されるサービス
-          </h2>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {quickLinks.map((s, index) => {
+        <section className="mb-10" aria-label="よく確認されるサービス">
+          {[
+            { title: "利用者報告に対応するサービス", description: "日本の利用者報告と外部接続の両方を確認できます。", sites: quickLinks.filter((site) => isReportingServiceId(site.id)) },
+            { title: "接続確認のみのサービス", description: "利用者報告は受け付けていません。外部からの接続と公式情報を確認できます。", sites: quickLinks.filter((site) => !isReportingServiceId(site.id)) },
+          ].map((group) => (
+            <div key={group.title} className="mb-6 last:mb-0">
+              <h2 className="text-base font-bold text-slate-950">{group.title}</h2>
+              <p className="mb-3 mt-1 text-xs text-slate-600">{group.description}</p>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            {group.sites.map((s) => {
               const signal = reportSignals[s.id];
               return (
                 <Link
                   key={s.id}
                   href={`/status/sites/${s.id}`}
                   prefetch={false}
-                  className={`group rounded-2xl border border-slate-200 bg-white p-3 shadow-sm transition-all hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-md sm:p-4 ${index >= 10 ? "hidden sm:block" : ""}`}
+                  className="group rounded-2xl border border-slate-200 bg-white p-3 shadow-sm transition-all hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-md sm:p-4"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-xs font-black text-white">{QUICK_SERVICE_MARKS[s.id] ?? s.name.slice(0, 1)}</span>
@@ -375,18 +382,16 @@ export default function StatusListClient({ maintenanceCalendar }: { maintenanceC
                         <span className={`h-2 w-2 rounded-full ${signal === "spike" ? "bg-rose-500" : signal === "elevated" ? "bg-amber-500" : "bg-emerald-500"}`} />
                         {signal === "spike" ? "報告急増" : signal === "elevated" ? "報告増加" : "通常範囲"}
                       </span>
-                    ) : (
-                      <span className="text-[10px] font-bold text-slate-400">
-                        報告対象外
-                      </span>
-                    )}
+                    ) : null}
                   </div>
                   <p className="mt-3 line-clamp-2 text-xs font-bold leading-5 text-slate-900 group-hover:text-sky-700">{s.name}</p>
                   <p className="mt-1 text-[10px] text-slate-400">{SITE_CATEGORIES[s.category]}</p>
                 </Link>
               );
             })}
-          </div>
+              </div>
+            </div>
+          ))}
         </section>
 
         <div className="flex flex-col sm:flex-row gap-4 items-center justify-between mb-6">
@@ -418,6 +423,17 @@ export default function StatusListClient({ maintenanceCalendar }: { maintenanceC
               ? `${filteredSites.length}件のサービスが一致しています。`
               : "サービス名・別名・URLの一部で絞り込めます。"}
           </p>
+          <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="確認方法で絞り込む">
+            {[
+              { value: "all", label: `すべて（${STATUS_SITES.length}）` },
+              { value: "reports", label: `利用者報告対応（${STATUS_SITES.filter((site) => isReportingServiceId(site.id)).length}）` },
+              { value: "check", label: `接続確認のみ（${STATUS_SITES.filter((site) => !isReportingServiceId(site.id)).length}）` },
+            ].map((option) => (
+              <button key={option.value} type="button" aria-pressed={directoryMode === option.value} onClick={() => setDirectoryMode(option.value as typeof directoryMode)} className={`min-h-11 rounded-full border px-3 py-2 text-xs font-bold ${directoryMode === option.value ? "border-sky-600 bg-sky-50 text-sky-800" : "border-slate-200 bg-white text-slate-600 hover:border-sky-300"}`}>
+                {option.label}
+              </button>
+            ))}
+          </div>
         </section>
 
         <div className="mb-8 overflow-hidden rounded-2xl bg-white shadow-sm border border-slate-200">
@@ -502,10 +518,10 @@ export default function StatusListClient({ maintenanceCalendar }: { maintenanceC
                           <span className={`inline-flex items-center rounded-md px-2 py-1 text-[10px] font-bold ${statusColor}`}>
                             {isLoading ? "確認中..." : statusLabel}
                           </span>
-                          {isReportingServiceId(site.id) ? (
-                            <span className="rounded-md bg-sky-50 px-2 py-1 text-[10px] font-bold text-sky-700">利用者報告対応</span>
-                          ) : null}
                         </div>
+                        <span className={`mt-1 inline-block rounded-md px-2 py-1 text-[10px] font-bold ${isReportingServiceId(site.id) ? "bg-sky-50 text-sky-700" : "bg-slate-100 text-slate-600"}`}>
+                          {isReportingServiceId(site.id) ? "利用者報告＋接続確認" : "接続確認のみ"}
+                        </span>
                       </td>
 
                       <td className="hidden px-4 py-4 md:table-cell">
