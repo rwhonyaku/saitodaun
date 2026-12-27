@@ -1736,7 +1736,7 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
     statusOverrides[site.id]?.title ?? `${site.name} は今落ちてる？（障害・稼働状況チェック）`;
   const effectiveDescription =
     statusOverrides[site.id]?.description ??
-    `${site.name} の稼働状況（オンライン／オフライン）を簡易チェック。HTTPステータスや応答時間も確認できます。`;
+    `${site.name} の外部からの到達性と利用者報告を確認。${site.serviceNote}`;
 
   return {
     title: effectiveTitle,
@@ -1851,13 +1851,20 @@ export default async function Page(props: PageProps) {
             ) : null}
           </>
         ) : (
+          <>
           <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-300 sm:text-base">
             {isLineStatus
               ? "このページは、LINEで今日つながらない時に今の状況や通信障害の有無を確認するためのページです。全体障害か、自分だけの不具合かを最初に分けます。"
               : isNotionStatus
               ? "Notion が今、広く障害状態かどうかを確認します。全体障害か、自分だけの不具合か、一部機能だけの問題かをすぐに分けられます。"
-              : "外部からの到達性を確認しつつ、障害時に「何が分かるか／分からないか」を整理します。"}
+              : site.serviceNote}
           </p>
+          {!isLineStatus && !isNotionStatus ? (
+            <p className="mt-2 max-w-3xl text-xs leading-5 text-slate-400 sm:text-sm">
+              外部からの到達性チェックだけでは、一部機能や利用者の回線で起きる問題は判定できません。利用者報告や公式情報も確認してください。
+            </p>
+          ) : null}
+          </>
         )}
           </div>
         </div>
