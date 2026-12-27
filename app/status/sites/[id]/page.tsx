@@ -1736,7 +1736,7 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
     statusOverrides[site.id]?.title ?? `${site.name} は今落ちてる？（障害・稼働状況チェック）`;
   const effectiveDescription =
     statusOverrides[site.id]?.description ??
-    `${site.name} の外部からの到達性と利用者報告を確認。${site.serviceNote}`;
+    `${site.name} の外部からの到達性を確認。${site.serviceNote}`;
 
   return {
     title: effectiveTitle,
@@ -1861,7 +1861,7 @@ export default async function Page(props: PageProps) {
           </p>
           {!isLineStatus && !isNotionStatus ? (
             <p className="mt-2 max-w-3xl text-xs leading-5 text-slate-400 sm:text-sm">
-              外部からの到達性チェックだけでは、一部機能や利用者の回線で起きる問題は判定できません。利用者報告や公式情報も確認してください。
+              外部からの到達性チェックだけでは、一部機能や利用者の回線で起きる問題は判定できません。公式情報も確認してください。
             </p>
           ) : null}
           </>
