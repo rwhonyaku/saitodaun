@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { getGuideHrefFromResult } from "@/lib/errorGuideMap";
@@ -32,23 +32,22 @@ function getUrlInputError(raw: string) {
   return null;
 }
 
-export default function HomeClient() {
+function UrlPrefill({ onPrefill }: { onPrefill: React.Dispatch<React.SetStateAction<string>> }) {
   const searchParams = useSearchParams();
 
+  useEffect(() => {
+    const qp = searchParams?.get("url")?.trim();
+    if (qp) onPrefill((prev) => (prev.trim().length > 0 ? prev : qp));
+  }, [searchParams, onPrefill]);
+
+  return null;
+}
+
+export default function HomeClient() {
   const [url, setUrl] = useState("");
   const [result, setResult] = useState<CheckResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [inputError, setInputError] = useState<string | null>(null);
-
-  // Allow error articles to deep-link back into the checker:
-  // /?url=example.com (or full https://...)
-  useEffect(() => {
-    const qp = searchParams?.get("url")?.trim();
-    if (!qp) return;
-
-    // Don't clobber user typing or post-check normalized url
-    setUrl((prev) => (prev.trim().length > 0 ? prev : qp));
-  }, [searchParams]);
 
   const handleCheck = async () => {
     const raw = url.trim();
@@ -114,6 +113,8 @@ export default function HomeClient() {
 
   return (
     <section className="bg-slate-50 px-4 pt-8 pb-4">
+      {/* Deep links such as /?url=example.com only need client-side prefill. */}
+      <Suspense fallback={null}><UrlPrefill onPrefill={setUrl} /></Suspense>
       <div className="relative mx-auto w-full max-w-5xl overflow-hidden rounded-3xl border border-slate-800 bg-slate-950 px-5 py-8 shadow-xl shadow-slate-900/10 sm:px-10 sm:py-12">
         <div aria-hidden="true" className="absolute inset-0 opacity-60 bg-[radial-gradient(circle_at_85%_10%,rgba(14,165,233,0.28),transparent_32%),radial-gradient(circle_at_12%_90%,rgba(37,99,235,0.18),transparent_30%)]" />
         <svg aria-hidden="true" viewBox="0 0 1000 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 h-28 w-full opacity-25">

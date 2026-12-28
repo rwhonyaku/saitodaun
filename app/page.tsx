@@ -2,7 +2,6 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
 import HomeClient from "@/components/HomeClient";
 import HotOutages from "@/components/HotOutages";
 
@@ -47,19 +46,6 @@ const troubleshootingLinks = [
 
 export default function Page() {
   return (
-    <Suspense
-      fallback={
-        <main className="flex-1 bg-slate-50 flex flex-col">
-          <div className="mx-auto w-full max-w-5xl px-4 py-8">
-            <div className="h-[420px] animate-pulse rounded-3xl border border-slate-800 bg-slate-950 p-8" role="status" aria-label="接続確認ツールを読み込んでいます">
-              <div className="mx-auto mt-12 h-6 w-40 rounded-full bg-white/10" />
-              <div className="mx-auto mt-6 h-12 max-w-xl rounded-xl bg-white/10" />
-              <div className="mx-auto mt-8 h-14 max-w-3xl rounded-xl bg-white/10" />
-            </div>
-          </div>
-        </main>
-      }
-    >
       <main className="flex-1 bg-slate-50 flex flex-col">
         <HomeClient />
 
@@ -137,6 +123,5 @@ export default function Page() {
           </div>
         </div>
       </main>
-    </Suspense>
   );
 }
