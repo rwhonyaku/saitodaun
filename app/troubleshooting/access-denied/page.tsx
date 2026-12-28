@@ -162,6 +162,13 @@ export default function Page() {
           body: [
             "自宅では通るが会社では拒否される、モバイル回線では通るが Wi-Fi では拒否される、VPN を切ると入れる、という差があるなら、サイト全体障害より環境依存の制限にかなり寄ります。これはアクセス権というより、接続元条件で止められているパターンです。",
             <>
+              接続元の制限を管理者に確認する場合は、拒否された回線のまま
+              <a href="https://benri-desk.com/tools/ip-check" className="underline hover:no-underline">
+                IPアドレス確認（Benri Desk）
+              </a>
+              を開き、表示された値と発生時刻を控えてください。IPアドレスは公開の掲示板などに載せないでください。
+            </>,
+            <>
               この方向では{" "}
               <Link
                 href="/troubleshooting/site-blocked-by-firewall"

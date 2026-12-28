@@ -27,6 +27,13 @@ export default function Page() {
           body: [
             "VPN は、自分の端末から目的のサイトやアプリへ直接つなぐのではなく、いったん別の経路を通して通信する仕組みです。",
             "そのため、今の回線や地域条件に依存して起きている問題かどうかを見分けたいときに使いどころがあります。",
+            <>
+              VPN接続の前後で
+              <a href="https://benri-desk.com/tools/ip-check" className="underline hover:no-underline">
+                IPアドレス確認（Benri Desk）
+              </a>
+              を再読み込みすると、そのページへの接続元が変わったかを確認できます。アプリごとにVPNの対象が異なる場合は、ほかの通信も同じ経路とは限りません。
+            </>,
           ],
         },
         {

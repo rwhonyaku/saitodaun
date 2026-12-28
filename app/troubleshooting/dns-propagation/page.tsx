@@ -52,6 +52,13 @@ export default function Page() {
             "ドメイン管理画面で、変更したレコードやネームサーバーが正しく保存されているかを確認してください。意外と多いのは、入力後に確定されていない、または別ゾーンを編集していたというケースです。",
             "また、ブラウザキャッシュやOS側のDNSキャッシュで古い結果が残ることもあります。",
             <>
+              移転先からIPv4アドレスを指定された場合は、
+              <a href="https://benri-desk.com/tools/dns-lookup" className="underline hover:no-underline">
+                DNSレコード確認（Benri Desk）
+              </a>
+              で対象ドメインのAレコードを調べ、指定された値と比べてください。CDN経由の場合は配信サービスの値が表示されることがあります。
+            </>,
+            <>
               DNSの基本的な仕組みやトラブル確認は{" "}
               <Link
                 href="/troubleshooting-dns"
