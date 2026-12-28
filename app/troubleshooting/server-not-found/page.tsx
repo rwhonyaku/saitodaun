@@ -1,3 +1,4 @@
+import BenriDeskLink from "@/components/BenriDeskLink";
 import type { Metadata } from "next";
 import Link from "next/link";
 import EvergreenPageShell from "@/components/EvergreenPageShell";
@@ -139,9 +140,7 @@ export default function Page() {
             "「サーバーが見つかりません」は、単純な URL の打ち間違いでも出ます。www の有無、末尾の余計な文字、コピペ時の記号混入、ドメインの綴り違いだけで同じ見え方になることがあります。",
             <>
               綴りが合っている場合は、
-              <a href="https://benri-desk.com/tools/dns-lookup" className="underline hover:no-underline">
-                DNSレコード確認（Benri Desk）
-              </a>
+              <BenriDeskLink tool="dns-lookup" />
               で「www」の有無も含めて同じドメインを調べます。GoogleのDNSでIPv4アドレスが返るのに端末で見つからない場合は、別の回線でも試してください。
             </>,
             <>

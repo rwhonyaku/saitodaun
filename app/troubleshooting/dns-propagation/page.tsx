@@ -1,3 +1,4 @@
+import BenriDeskLink from "@/components/BenriDeskLink";
 import type { Metadata } from "next";
 import Link from "next/link";
 import EvergreenPageShell from "@/components/EvergreenPageShell";
@@ -53,9 +54,7 @@ export default function Page() {
             "また、ブラウザキャッシュやOS側のDNSキャッシュで古い結果が残ることもあります。",
             <>
               移転先からIPv4アドレスを指定された場合は、
-              <a href="https://benri-desk.com/tools/dns-lookup" className="underline hover:no-underline">
-                DNSレコード確認（Benri Desk）
-              </a>
+              <BenriDeskLink tool="dns-lookup" />
               で対象ドメインのAレコードを調べ、指定された値と比べてください。CDN経由の場合は配信サービスの値が表示されることがあります。
             </>,
             <>

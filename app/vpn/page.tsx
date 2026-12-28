@@ -1,3 +1,4 @@
+import BenriDeskLink from "@/components/BenriDeskLink";
 import type { Metadata } from "next";
 import Link from "next/link";
 import EvergreenPageShell from "@/components/EvergreenPageShell";
@@ -29,9 +30,7 @@ export default function Page() {
             "そのため、今の回線や地域条件に依存して起きている問題かどうかを見分けたいときに使いどころがあります。",
             <>
               VPN接続の前後で
-              <a href="https://benri-desk.com/tools/ip-check" className="underline hover:no-underline">
-                IPアドレス確認（Benri Desk）
-              </a>
+              <BenriDeskLink tool="ip-check" />
               を再読み込みすると、そのページへの接続元が変わったかを確認できます。アプリごとにVPNの対象が異なる場合は、ほかの通信も同じ経路とは限りません。
             </>,
           ],
