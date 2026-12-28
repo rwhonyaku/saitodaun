@@ -6,12 +6,22 @@ import StatusClient from "./StatusClient";
 import { SITE } from "@/lib/siteMeta";
 import IMobileAd from "@/components/ads/IMobileAd";
 import { alertSignupEnabled } from "@/lib/alertSignupServer";
+import { unstable_noStore as noStore } from "next/cache";
+import { getStatusReportSnapshot } from "@/lib/statusReportSnapshot";
+import type { ReportingServiceId } from "@/lib/outageReports";
 
 type PageProps = {
   params: Promise<{ id: string }>;
 };
 
 export const dynamicParams = false;
+
+const REPORT_HTML_PILOT_IDS = new Set<ReportingServiceId>([
+  "jalan",
+  "yahoo-japan",
+  "prime-video",
+  "paypay",
+]);
 
 const STATUS_SERVICE_MARKS: Record<string, string> = {
   teams: "MT",
@@ -1782,6 +1792,11 @@ export default async function Page(props: PageProps) {
   const serviceLabel = isTwitterStatus ? "X（旧Twitter）" : site.name;
   const serviceMark = STATUS_SERVICE_MARKS[site.id] ?? serviceLabel.slice(0, 2);
   const showStatusAd = STATUS_AD_ENABLED_IDS.has(site.id);
+  const isReportHtmlPilot = REPORT_HTML_PILOT_IDS.has(site.id as ReportingServiceId);
+  if (isReportHtmlPilot) noStore();
+  const initialReport = isReportHtmlPilot
+    ? await getStatusReportSnapshot(site.id as ReportingServiceId)
+    : null;
 
   return (
     <main className="bg-slate-50 text-slate-900">
@@ -1873,6 +1888,7 @@ export default async function Page(props: PageProps) {
       <section className="mb-8">
         <StatusClient
           id={site.id}
+          initialReport={initialReport}
           emailAlertSignupEnabled={alertSignupEnabled}
           selfCheckHref={activeHero?.notWorkingHref || undefined}
           selfCheckLabel={activeHero?.notWorkingLabel || undefined}

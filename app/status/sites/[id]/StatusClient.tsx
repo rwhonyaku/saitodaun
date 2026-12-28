@@ -91,11 +91,13 @@ function formatJstDateTime(value: string) {
 export default function StatusClient({
   id: propId,
   emailAlertSignupEnabled,
+  initialReport,
   selfCheckHref,
   selfCheckLabel,
 }: {
   id: string;
   emailAlertSignupEnabled?: boolean;
+  initialReport?: ReportSummary | null;
   selfCheckHref?: string;
   selfCheckLabel?: string;
 }) {
@@ -115,7 +117,7 @@ export default function StatusClient({
 
   const [result, setResult] = useState<CheckResult | null>(null);
   const [loading, setLoading] = useState(false);
-  const [communitySummary, setCommunitySummary] = useState<ReportSummary | null>(null);
+  const [communitySummary, setCommunitySummary] = useState<ReportSummary | null>(initialReport ?? null);
 
   const runCheck = useCallback(async () => {
     if (!site) return;
@@ -1441,7 +1443,7 @@ export default function StatusClient({
           )}
         </div>
 
-        <OutageReportPanel serviceId={site.id} emailAlertSignupEnabled={emailAlertSignupEnabled} onSummaryChange={setCommunitySummary} />
+        <OutageReportPanel serviceId={site.id} emailAlertSignupEnabled={emailAlertSignupEnabled} initialReport={initialReport} onSummaryChange={setCommunitySummary} />
 
         {isPrimeVideoStatus && (
           <section className="mt-6 rounded-xl bg-white p-4 shadow-sm">

@@ -138,17 +138,19 @@ function ReportTimeline({ summary }: { summary: ReportSummary }) {
 export default function OutageReportPanel({
   serviceId,
   emailAlertSignupEnabled = false,
+  initialReport,
   onSummaryChange,
 }: {
   serviceId: string;
   emailAlertSignupEnabled?: boolean;
+  initialReport?: ReportSummary | null;
   onSummaryChange?: (summary: ReportSummary) => void;
 }) {
   const enabled = isReportingServiceId(serviceId);
   const options = useMemo(() => (enabled ? getProblemOptions(serviceId) : []), [enabled, serviceId]);
-  const [summary, setSummary] = useState<ReportSummary | null>(null);
+  const [summary, setSummary] = useState<ReportSummary | null>(initialReport ?? null);
   const [showOptions, setShowOptions] = useState(false);
-  const [loading, setLoading] = useState(enabled);
+  const [loading, setLoading] = useState(enabled && !initialReport);
   const [submitting, setSubmitting] = useState<ProblemType | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [showHistory, setShowHistory] = useState(false);
@@ -283,6 +285,11 @@ export default function OutageReportPanel({
           ) : (
             <p className="mt-2 text-sm font-medium text-slate-700">直近30分の報告はありません</p>
           )}
+          {summary ? (
+            <p className="mt-2 text-xs text-slate-500">
+              日本の利用者報告のみ・<time dateTime={summary.updatedAt}>{formatJstDateTime(summary.updatedAt)} JST時点</time>。報告がない場合もサービスの正常稼働は確認できません。
+            </p>
+          ) : null}
         </div>
         <button
           type="button"
