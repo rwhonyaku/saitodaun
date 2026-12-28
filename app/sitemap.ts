@@ -150,7 +150,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     }));
 
-    return [hub, ...issues];
+    return svc.id === "paypay" ? issues : [hub, ...issues];
   });
 
   const serviceRouteExtras: MetadataRoute.Sitemap = [

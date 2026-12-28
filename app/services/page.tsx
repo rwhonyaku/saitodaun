@@ -44,7 +44,7 @@ export default function ServicesIndexPage() {
           {services.map((s) => (
             <Link
               key={s.id}
-              href={`/services/${s.id}`}
+              href={s.id === "paypay" ? "/services/paypay/not-working" : `/services/${s.id}`}
               className="group rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm transition hover:border-sky-200 hover:shadow-md"
             >
               <div className="flex items-center justify-between gap-3">

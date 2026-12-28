@@ -38,10 +38,7 @@ export default function PayPayNotWorkingPage() {
             サービス別トラブル
           </Link>{" "}
           /{" "}
-          <Link className="underline" href={service.hubHref}>
-            {service.name}
-          </Link>{" "}
-          / 不具合
+          {service.name} / 不具合
         </p>
 
         <h1 className="text-3xl font-semibold tracking-tight">
@@ -289,9 +286,6 @@ export default function PayPayNotWorkingPage() {
       <section className="mt-10 rounded-2xl border border-neutral-200 p-6">
         <h2 className="text-lg font-semibold">関連リンク（サイト内）</h2>
         <div className="mt-3 flex flex-wrap gap-3">
-          <Link className="text-sm underline" href={service.hubHref}>
-            {service.name}のトラブル一覧
-          </Link>
           <Link className="text-sm underline" href={issue.statusPageHref}>
             {service.name}のステータスチェック
           </Link>
