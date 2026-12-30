@@ -406,7 +406,7 @@ const statusOverrides: Record<string, { title: string; description: string }> = 
   },
   "rakuten-travel": {
     title: "楽天トラベル障害・不具合｜予約できない時の状況",
-    description: "楽天トラベルの接続状況と利用者報告を確認。検索、ログイン、予約確定、決済のどこで止まるかを切り分けます。",
+    description: "楽天トラベルの接続状況と利用者報告を確認。予約ボタンの後にエラーが出た場合は、再操作の前に予約の成立状況を確認する手順も案内します。",
   },
   facebook: {
     title: "Facebook障害・不具合｜ログイン・投稿できない時の状況",
@@ -1654,8 +1654,8 @@ const statusHero: Record<string, StatusHero> = {
   },
   "rakuten-travel": {
     heading: "楽天トラベルで予約できない時の障害状況",
-    lead: "サイトへの接続と利用者報告を確認します。検索画面が開いても、ログインや予約確定まで成功するとは限りません。",
-    reinforcement: "予約確定画面で止まった場合は再操作の前に予約履歴と確認メールを見て、重複予約を避けてください。",
+    lead: "サイトへの外部接続と利用者報告を確認します。検索画面が開いても、ログインや予約手続きが使えるとは限りません。",
+    reinforcement: "予約ボタンを押した後にエラーが出た場合、完了画面がなくても予約が成立している可能性があります。再操作の前に予約の確認・変更ページと確認メールを見てください。",
     symptomChips: ["予約できない", "ログインできない", "決済エラー", "検索できない"],
     notWorkingHref: "", notWorkingLabel: "",
   },
@@ -1894,6 +1894,22 @@ export default async function Page(props: PageProps) {
           selfCheckLabel={activeHero?.notWorkingLabel || undefined}
         />
       </section>
+
+      {site.id === "rakuten-travel" ? (
+        <section className="mb-8 rounded-2xl border border-amber-200 bg-white p-5 text-sm text-slate-700" aria-labelledby="rakuten-travel-booking-error-title">
+          <h2 id="rakuten-travel-booking-error-title" className="font-bold text-slate-900">予約ボタンの後にエラーが出たら</h2>
+          <p className="mt-2 leading-6">完了画面が出なくても、予約が成立している場合があります。もう一度予約する前に確認してください。</p>
+          <ol className="mt-3 list-decimal space-y-2 pl-5 leading-6">
+            <li>楽天トラベルの「予約の確認・変更」で、同じ日程・宿泊先の予約がないか見る。</li>
+            <li>予約確認メールを確認し、予約一覧の内容と照らし合わせる。</li>
+            <li>成立状況を確認できない場合は、再操作を急がず公式ヘルプの案内に従う。</li>
+          </ol>
+          <a href="https://travel.faq.rakuten.net/detail/000031531" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center font-semibold text-sky-700 underline underline-offset-2">
+            楽天トラベル公式：エラーが発生した時の確認 ↗
+          </a>
+          <p className="mt-2 text-xs leading-5 text-slate-500">このページの接続結果では、個別の予約が成立したかどうかは判定できません。</p>
+        </section>
+      ) : null}
 
       {site.id === "nintendo" && site.officialStatusUrl ? (
         <section className="mb-8 rounded-2xl border border-sky-200 bg-white p-5 text-sm text-slate-700" aria-labelledby="nintendo-maintenance-title">
