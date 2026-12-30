@@ -283,7 +283,7 @@ export const STATUS_SITES: SiteConfig[] = [
     name: "マイナポータル",
     url: "https://myna.go.jp",
     category: "government_public",
-    officialStatusUrl: "https://www.digital.go.jp/news",
+    officialStatusUrl: "https://myna.go.jp/html/info/index.html",
     supportUrl: "https://myna.go.jp/help",
     serviceNote:
       "ログイン不可や申請手続きが途中で止まるなど、利用集中時に障害が発生することがあります。",
