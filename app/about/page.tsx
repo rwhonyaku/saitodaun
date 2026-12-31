@@ -47,6 +47,9 @@ export default function AboutPage() {
         <p className="mb-4">
           記事内や一部ページで商品・サービスを紹介する場合がありますが、必要に応じてPR表記や広告・アフィリエイト表記を付けています。
         </p>
+        <p className="mb-4">
+          Amazonのアソシエイトとして、サイトダウンは適格販売により収入を得ています。
+        </p>
         <p className="text-xs italic text-slate-500">
           クッキーの利用や広告配信に関する詳細は、<a href="/privacy" className="text-blue-600 underline">プライバシーポリシー</a>をご確認ください。
         </p>
@@ -73,7 +76,7 @@ export default function AboutPage() {
 
       <footer className="mt-10 border-t pt-6">
         <p className="text-xs text-slate-500">運営: {SITE.name} 運営チーム</p>
-        <p className="mt-1 text-xs text-slate-500">最終更新日: 2026-05-03</p>
+        <p className="mt-1 text-xs text-slate-500">最終更新日: 2026-12-31</p>
       </footer>
     </div>
   );

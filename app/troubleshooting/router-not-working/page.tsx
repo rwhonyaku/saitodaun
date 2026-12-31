@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import AffiliateLink from "@/components/AffiliateLink";
 import EvergreenPageShell from "@/components/EvergreenPageShell";
+
+const rakutenSearchBase =
+  "https://af.moshimo.com/af/c/click?a_id=5399070&p_id=54&pc_id=54&pl_id=616&url=";
+const rakutenImpression =
+  "https://i.moshimo.com/af/i/impression?a_id=5399070&p_id=54&pc_id=54&pl_id=616";
 
 export const metadata: Metadata = {
   title: "ルーターがつながらない原因と対処法",
@@ -137,6 +143,33 @@ export default function Page() {
           ],
         },
         {
+          type: "div",
+          title: "買い替えを考える前に",
+          body: [
+            "特定の部屋だけ弱いなら、まず設置場所を変えてルーターの近くでも試してください。家中の端末で使えないなら、回線障害やモデムの状態を確認してから判断します。サービス側の障害はルーターを替えても直りません。",
+            <div key="router-options" className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <p className="text-sm font-bold text-slate-900">機器側の問題が残る場合の比較候補</p>
+              <p className="mt-2 text-xs text-slate-600">以下は広告・アフィリエイトリンクです。購入により当サイトが紹介料を受け取る場合があります。</p>
+              <ul className="mt-4 space-y-4 text-sm">
+                <li>
+                  <p className="font-semibold">広い家・接続台数が多い場合：Buffalo WSR3600BE4P</p>
+                  <AffiliateLink href={`${rakutenSearchBase}${encodeURIComponent("https://search.rakuten.co.jp/search/mall/WSR3600BE4P/")}`} product="buffalo_wsr3600be4p" placement="router_not_working" className="inline-flex min-h-11 items-center text-sky-700 underline underline-offset-4">
+                    楽天市場でWSR3600BE4Pの販売店を比較
+                  </AffiliateLink>
+                </li>
+                <li>
+                  <p className="font-semibold">費用を抑えて交換したい場合：Buffalo WSR-1500AX2L</p>
+                  <AffiliateLink href={`${rakutenSearchBase}${encodeURIComponent("https://search.rakuten.co.jp/search/mall/WSR-1500AX2L/")}`} product="buffalo_wsr_1500ax2l" placement="router_not_working" className="inline-flex min-h-11 items-center text-sky-700 underline underline-offset-4">
+                    楽天市場でWSR-1500AX2Lの販売店を比較
+                  </AffiliateLink>
+                </li>
+              </ul>
+              <p className="mt-3 text-xs text-slate-600">検索結果では型番の末尾、販売店、送料を確認してください。IPv6接続方式への対応は契約中のプロバイダにも確認が必要です。</p>
+              <img src={rakutenImpression} width="1" height="1" className="hidden" alt="" />
+            </div>,
+          ],
+        },
+        {
           type: "note",
           title: "判断のポイント",
           body: [
@@ -158,7 +191,7 @@ export default function Page() {
           ],
         },
       ]}
-      updatedAt="2026-03-06"
+      updatedAt="2026-12-31"
     />
   );
 }

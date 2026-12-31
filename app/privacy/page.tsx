@@ -51,6 +51,9 @@ export default function PrivacyPage() {
       <p className="mb-4">
         当サイトは、もしもアフィリエイト等のアフィリエイトプログラムに参加しています。紹介リンクが掲載される場合は、必要に応じてPR表記や広告・アフィリエイト表記を行います。
       </p>
+      <p className="mb-4">
+        Amazonのアソシエイトとして、サイトダウンは適格販売により収入を得ています。
+      </p>
 
       <h2 className="mb-3 mt-8 text-lg font-semibold">6. 免責事項</h2>
       <p className="mb-4">
@@ -63,7 +66,7 @@ export default function PrivacyPage() {
       </p>
 
       <footer className="mt-10 border-t pt-6">
-        <p className="text-xs text-slate-500">最終更新日: 2026-12-26</p>
+        <p className="text-xs text-slate-500">最終更新日: 2026-12-31</p>
       </footer>
     </div>
   );
