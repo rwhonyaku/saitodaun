@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import EvergreenPageShell from "@/components/EvergreenPageShell";
-import SurfsharkAffiliateBlock from "@/components/SurfsharkAffiliateBlock";
 
 export const metadata: Metadata = {
   title: "サイトはスマホ回線で開くのにWi-Fiだと開かない原因と対処法",
@@ -165,7 +164,6 @@ export default function Page() {
               </Link>{" "}
               もあります。ただし、サービス側の障害は VPN では解決できません。
             </>,
-            <SurfsharkAffiliateBlock key="surfshark-block" />,
           ],
         },
         {
